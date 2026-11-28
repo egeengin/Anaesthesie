@@ -3,7 +3,7 @@
  * Strategy: Network-First with Cache Fallback for instant updates and reliable offline operation
  */
 
-const CACHE_NAME = 'facharzt-cache-v12.35'; // upgraded from facharzt-cache-v12.32 - Melis love/poetry keepsake surprises
+const CACHE_NAME = 'facharzt-cache-v12.36'; // upgraded from facharzt-cache-v12.32 - Melis love/poetry keepsake surprises
 const CORE_ASSETS = [
   './',
   './index.html',

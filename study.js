@@ -238,9 +238,7 @@
     loveState.idx = (loveState.idx + 1) % MELIS_SURPRISES.length;
     saveLoveState();
 
-    const customTag = reason === 'milestone'
-      ? (item.type === 'poem' ? '✨ 3 Vaka Sürprizi · Kısa Şiir' : '✨ 3 Vaka Sürprizi · Ege’den Not')
-      : item.tag;
+    const customTag = item.tag;
     populateMelisLoveModal(item, customTag);
     modal.classList.add('open');
   }
