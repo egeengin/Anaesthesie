@@ -13,6 +13,7 @@
   const STORAGE_KEY_STARRED = 'facharzt_melis_starred_v1';
   const STORAGE_KEY_SETTINGS = 'facharzt_melis_study_settings_v1';
   const STORAGE_KEY_DAILY = 'facharzt_melis_daily_log_v1';
+  const STORAGE_KEY_LOVE_STATE = 'facharzt_melis_love_notes_v1';
   const APP_STATE_KEY = 'facharzt_anaesthesie_state_v2';
   const AUTH_KEY = 'facharzt_auth_logged_in';
 
@@ -126,6 +127,143 @@
     }, 4500);
   }
 
+  // --- Hidden Love & Poetry Surprises (Melis Edition) ---
+  const MELIS_SURPRISES = [
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'Desem ki sen benim için,\nHava kadar lazım,\nEkmek kadar mübarek,\nSu gibi aziz bir şeysin;\nNimettensin, nimettensin!',
+      author: 'Cahit Sıtkı Tarancı · Desem ki'
+    },
+    {
+      type: 'love',
+      tag: '💌 Ege’den Küçük Bir Not',
+      text: 'Her okuduğun vaka seni hedefe bir adım daha yaklaştırıyor. Emeğine hayranım; bu yolda her an yanındayım.',
+      author: 'Ege ❤️'
+    },
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'Seni bulmaktan önce aramak isterim.\nSeni sevmekten önce anlamak isterim.\nSeni bir yaşam boyu bitirmek değil de,\nSana hep, hep yeniden başlamak isterim.',
+      author: 'Özdemir Asaf'
+    },
+    {
+      type: 'love',
+      tag: '☕ Kısa Bir Mola',
+      text: 'Derin bir nefes al, omuzlarını gevşet. St. Antonius’tan Düsseldorf jürisine… Senin bilginin ve azminin karşısında hiçbir soru duramaz.',
+      author: 'Seninle gurur duyuyorum · Ege'
+    },
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'İnan bana sevgilim inan,\nEvimde şenliksin, bahçemde bahar;\nBen sende yaşıyorum,\nSen bende hüküm sürmektesin.',
+      author: 'Cahit Sıtkı Tarancı · Desem ki'
+    },
+    {
+      type: 'love',
+      tag: '🩺 Gizli Motivasyon',
+      text: 'Yorulduğunda bil ki dünyanın en güzel ve en iyi anestezi uzmanı zaten sensin — bu sınav sadece işin resmiyeti.',
+      author: 'İyi ki varsın · Ege 🤍'
+    },
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'Sana gitme demeyeceğim.\nÜşüyorsun ceketimi al.\nGünün en güzel saatleri bunlar.\nYanımda kal.',
+      author: 'Özdemir Asaf'
+    },
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'Aklıma bile gelmiyorsun artık,\no kadar kalbimdesin ki!',
+      author: 'Cemal Süreya'
+    },
+    {
+      type: 'love',
+      tag: '🌿 Küçük Hatırlatma',
+      text: 'Yoğun bir günün ardından bile burada olman benim için çok kıymetli. Unutma: önce senin huzurun, sonra sınav.',
+      author: 'Ege ❤️'
+    },
+    {
+      type: 'poem',
+      tag: '📜 Kısa Bir Şiir',
+      text: 'Öyle düzeltici öyle yerine getiriciydi sevmek.',
+      author: 'Cemal Süreya'
+    }
+  ];
+
+  let loveState = { idx: 0, shownEvery3For: {}, timeGreetingDate: null };
+  try {
+    const parsedLove = JSON.parse(localStorage.getItem(STORAGE_KEY_LOVE_STATE) || '{}');
+    if (parsedLove && typeof parsedLove === 'object') {
+      loveState = {
+        idx: Number.isFinite(parsedLove.idx) ? parsedLove.idx : 0,
+        shownEvery3For: (parsedLove.shownEvery3For && typeof parsedLove.shownEvery3For === 'object') ? parsedLove.shownEvery3For : {},
+        timeGreetingDate: parsedLove.timeGreetingDate || null
+      };
+    }
+  } catch (e) {}
+
+  function saveLoveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY_LOVE_STATE, JSON.stringify(loveState));
+    } catch (e) {}
+  }
+
+  function isStudyViewVisibleAndNotGermanOnly() {
+    if (document.body.classList.contains('mode-german-only')) return false;
+    const sw = document.getElementById('study-view-wrapper');
+    if (sw && sw.style.display === 'none') return false;
+    return true;
+  }
+
+  function populateMelisLoveModal(item, customTag) {
+    const modal = document.getElementById('modal-melis-love');
+    if (!modal || !item) return;
+    const tagEl = document.getElementById('melis-love-tag');
+    const textEl = document.getElementById('melis-love-text');
+    const authorEl = document.getElementById('melis-love-author');
+    if (tagEl) tagEl.textContent = customTag || item.tag || '💌 Küçük Bir Not';
+    if (textEl) {
+      textEl.textContent = item.text;
+      textEl.classList.toggle('is-poem', item.type === 'poem');
+    }
+    if (authorEl) authorEl.textContent = `— ${item.author}`;
+  }
+
+  function showMelisLoveModal(reason = 'secret') {
+    if (!isStudyViewVisibleAndNotGermanOnly() && reason === 'milestone') return;
+    const modal = document.getElementById('modal-melis-love');
+    if (!modal) return;
+    const item = MELIS_SURPRISES[loveState.idx % MELIS_SURPRISES.length];
+    loveState.idx = (loveState.idx + 1) % MELIS_SURPRISES.length;
+    saveLoveState();
+
+    const customTag = reason === 'milestone'
+      ? (item.type === 'poem' ? '✨ 3 Vaka Sürprizi · Kısa Şiir' : '✨ 3 Vaka Sürprizi · Ege’den Not')
+      : item.tag;
+    populateMelisLoveModal(item, customTag);
+    modal.classList.add('open');
+  }
+
+  function maybeShowTimeOfDayLoveGreeting() {
+    if (!isStudyViewVisibleAndNotGermanOnly()) return;
+    const todayKey = getLocalDateKey();
+    if (loveState.timeGreetingDate === todayKey) return;
+    const hr = new Date().getHours();
+    let msg = '';
+    if (hr >= 22 || hr < 6) {
+      msg = '🌙 Bu saatte bile emeğin çok kıymetli sevgilim; gözlerini dinlendirmeyi unutma ❤️ — Ege';
+    } else if (hr >= 6 && hr < 8) {
+      msg = '☀️ Günaydın sevgilim! Güne seninle ve bu güzel azminle başlamak harika ✨ — Ege';
+    }
+    if (!msg) return;
+    loveState.timeGreetingDate = todayKey;
+    saveLoveState();
+    setTimeout(() => {
+      if (isStudyViewVisibleAndNotGermanOnly()) showStudyToast(msg);
+    }, 2200);
+  }
+
   function isDusItem(item) {
     return item.study_tier === 1 || item.is_dus_protocol || item.is_amboss_curriculum;
   }
@@ -167,6 +305,7 @@
       } catch (e) {}
 
       const todayCount = dailyLog.days[todayKey].length;
+      const totalReadNow = Object.keys(readStatus).filter(k => !!readStatus[k]).length;
       const dusItems = allQuestions.filter(isDusItem);
       const dusDone = dusItems.length > 0 && dusItems.every(item => !!readStatus[item.id]);
       if (dusDone && dusItems.some(item => item.id === id)) {
@@ -176,6 +315,12 @@
           ? '☕ Bugünün 5 Vakası Tamam! ÄKNO Düsseldorf hazırlığın hızla ilerliyor.'
           : `🔥 Harika tempo! Bugün ${todayCount} vaka tamamladın — hedefin çok yakın.`;
         showStudyToast(msg);
+      }
+
+      if (totalReadNow > 0 && totalReadNow % 3 === 0 && !loveState.shownEvery3For[totalReadNow]) {
+        loveState.shownEvery3For[totalReadNow] = true;
+        saveLoveState();
+        setTimeout(() => showMelisLoveModal('milestone'), 550);
       }
     } else {
       const idx = dailyLog.days[todayKey].indexOf(id);
@@ -310,6 +455,46 @@
         </div>
       `;
       document.body.appendChild(bar);
+    }
+
+    if (!document.getElementById('modal-melis-love')) {
+      const loveModal = document.createElement('div');
+      loveModal.id = 'modal-melis-love';
+      loveModal.className = 'melis-love-backdrop';
+      loveModal.setAttribute('role', 'dialog');
+      loveModal.setAttribute('aria-modal', 'true');
+      loveModal.setAttribute('aria-labelledby', 'melis-love-tag');
+      loveModal.innerHTML = `
+        <div class="melis-love-card">
+          <button type="button" id="btn-close-melis-love" class="melis-love-close" title="Kapat" aria-label="Kapat">✕</button>
+          <div class="melis-love-art-wrap">
+            <img src="images/melis_love_card.jpg" alt="Melis için küçük bir mola" class="melis-love-art" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          </div>
+          <div class="melis-love-body">
+            <div id="melis-love-tag" class="melis-love-tag">💌 Küçük Bir Not</div>
+            <blockquote id="melis-love-text" class="melis-love-text"></blockquote>
+            <div id="melis-love-author" class="melis-love-author"></div>
+            <div class="melis-love-actions">
+              <button type="button" id="btn-next-melis-love" class="btn-melis-love-secondary">🔄 Başka Bir Not</button>
+              <button type="button" id="btn-ok-melis-love" class="btn-melis-love-primary">🤍 Devam Et</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(loveModal);
+
+      const closeLoveModal = () => loveModal.classList.remove('open');
+      loveModal.addEventListener('click', (e) => {
+        if (e.target === loveModal) closeLoveModal();
+      });
+      document.getElementById('btn-close-melis-love')?.addEventListener('click', closeLoveModal);
+      document.getElementById('btn-ok-melis-love')?.addEventListener('click', closeLoveModal);
+      document.getElementById('btn-next-melis-love')?.addEventListener('click', () => {
+        const nextItem = MELIS_SURPRISES[loveState.idx % MELIS_SURPRISES.length];
+        loveState.idx = (loveState.idx + 1) % MELIS_SURPRISES.length;
+        saveLoveState();
+        populateMelisLoveModal(nextItem, nextItem.tag);
+      });
     }
   }
 
@@ -1111,6 +1296,12 @@
               </div>
             ` : ''}
 
+            ${((idx + 1) % 3 === 0) ? `
+              <div class="card-secret-love-row">
+                <button type="button" class="btn-card-secret-love" title="Küçük bir mola notu" aria-label="Küçük bir mola notu">💌</button>
+              </div>
+            ` : ''}
+
           </div>
         </article>
       `;
@@ -1347,6 +1538,14 @@
         }
         state.revealedCards[cardId] = true;
         btn.style.display = 'none';
+        triggerHapticFeedback();
+      });
+    });
+
+    document.querySelectorAll('.btn-card-secret-love').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showMelisLoveModal('secret');
         triggerHapticFeedback();
       });
     });
@@ -2481,6 +2680,16 @@
   updateDynamicQuestionCounts();
   initCategories();
   renderFeed(true);
+  maybeShowTimeOfDayLoveGreeting();
+
+  // Hidden tap triggers on percentage badge & Dr. Melis tag
+  document.querySelectorAll('#study-progress-percentage, #progress-percentage, .brand-tag-melis').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showMelisLoveModal('secret');
+    });
+  });
 
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = () => {
@@ -2507,6 +2716,11 @@
       }
       if (elModalNotebook && elModalNotebook.style.display === 'flex') {
         elModalNotebook.style.display = 'none';
+        return;
+      }
+      const elLoveModal = document.getElementById('modal-melis-love');
+      if (elLoveModal && elLoveModal.classList.contains('open')) {
+        elLoveModal.classList.remove('open');
         return;
       }
       if (elMobileSheet && elMobileSheet.classList.contains('open')) {

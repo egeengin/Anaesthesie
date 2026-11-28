@@ -3,7 +3,7 @@
  * Strategy: Network-First with Cache Fallback for instant updates and reliable offline operation
  */
 
-const CACHE_NAME = 'facharzt-cache-v12.32'; // upgraded from facharzt-cache-v12.30 - simplified Melis study flow & floating Q+A mini player
+const CACHE_NAME = 'facharzt-cache-v12.33'; // upgraded from facharzt-cache-v12.32 - Melis love/poetry keepsake surprises
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   './js/curriculum_engine.js',
   './js/audio_manifest.js',
   './js/podcast_manifest.js',
+  './images/melis_love_card.jpg',
   './manifest.json',
   './favicon.svg',
   './study.html',
