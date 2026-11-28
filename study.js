@@ -1296,11 +1296,19 @@
               </div>
             ` : ''}
 
-            ${((idx + 1) % 3 === 0) ? `
-              <div class="card-secret-love-row">
-                <button type="button" class="btn-card-secret-love" title="Küçük bir mola notu" aria-label="Küçük bir mola notu">💌</button>
-              </div>
-            ` : ''}
+            ${((idx + 1) % 3 === 0) ? (() => {
+              const teaserIdx = Math.floor(idx / 3) % 3;
+              const teasers = [
+                '💌 Sana küçük bir not var · Aç',
+                '📜 Kısa bir şiir molası · Oku',
+                '💌 Ege’den sürpriz · Tıkla'
+              ];
+              return `
+                <div class="card-secret-love-row">
+                  <button type="button" class="btn-card-secret-love" title="Küçük bir mola notu aç">${teasers[teaserIdx]}</button>
+                </div>
+              `;
+            })() : ''}
 
           </div>
         </article>
@@ -2682,8 +2690,8 @@
   renderFeed(true);
   maybeShowTimeOfDayLoveGreeting();
 
-  // Hidden tap triggers on percentage badge & Dr. Melis tag
-  document.querySelectorAll('#study-progress-percentage, #progress-percentage, .brand-tag-melis').forEach(el => {
+  // Hidden & visible triggers for Melis love/poetry pop-up
+  document.querySelectorAll('#study-btn-love-note, #btn-progress-love-note, #study-progress-percentage, #progress-percentage, .brand-tag-melis').forEach(el => {
     el.style.cursor = 'pointer';
     el.addEventListener('click', (e) => {
       e.stopPropagation();

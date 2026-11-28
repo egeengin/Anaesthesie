@@ -3007,10 +3007,36 @@ body.mode-german-only .trans-interactive {
 }
 
 /* Subtle Secret Love & Poetry Modal + Card Hint */
+.btn-progress-love-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(236, 72, 153, 0.28);
+  background: rgba(236, 72, 153, 0.08);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-progress-love-note:hover,
+.btn-progress-love-note:active {
+  transform: scale(1.1);
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.45);
+}
+
+body.mode-german-only .btn-progress-love-note {
+  display: none;
+}
+
 .card-secret-love-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 body.mode-german-only .card-secret-love-row {
@@ -3018,21 +3044,38 @@ body.mode-german-only .card-secret-love-row {
 }
 
 .btn-card-secret-love {
-  background: transparent;
-  border: none;
-  font-size: 0.92rem;
-  line-height: 1;
-  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(236, 72, 153, 0.07);
+  border: 1px solid rgba(236, 72, 153, 0.24);
+  color: #be185d;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 6px 13px;
   border-radius: 9999px;
   cursor: pointer;
-  opacity: 0.42;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
 }
 
 .btn-card-secret-love:hover,
 .btn-card-secret-love:active {
-  opacity: 1;
-  transform: scale(1.16);
+  background: rgba(236, 72, 153, 0.15);
+  border-color: rgba(236, 72, 153, 0.45);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .btn-card-secret-love {
+  color: #f9a8d4;
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(249, 168, 212, 0.3);
+}
+
+[data-theme="sepia"] .btn-card-secret-love {
+  color: #9d174d;
+  background: rgba(236, 72, 153, 0.08);
+  border-color: rgba(190, 24, 93, 0.24);
 }
 
 .melis-love-backdrop {

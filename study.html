@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="study.css?v=12.33">
+  <link rel="stylesheet" href="study.css?v=12.34">
 </head>
 <body>
 
@@ -57,6 +57,7 @@
         </div>
         <div class="progress-header-right">
           <button type="button" id="btn-jump-unread" class="btn-jump-unread" style="display: none;" title="İlk okunmamış vakaya direkt git">▶ Devam Et</button>
+          <button type="button" id="btn-progress-love-note" class="btn-progress-love-note" title="Ege’den küçük bir not / şiir aç" aria-label="Motivasyon ve aşk notu aç">💌</button>
           <div id="progress-percentage" style="font-weight: 700; color: var(--primary);">%0</div>
         </div>
       </div>
@@ -260,7 +261,7 @@
   <script src="js/curriculum_engine.js?v=10.4"></script>
   <script src="js/exam_simulation.js?v=9.0"></script>
   <script src="questions.js?v=9.1"></script>
-  <script src="study.js?v=12.33"></script>
+  <script src="study.js?v=12.34"></script>
   <script>
     if ('serviceWorker' in navigator) {
       let swRefreshing = false;
@@ -272,7 +273,7 @@
         }
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12.33')
+        navigator.serviceWorker.register('./sw.js?v=12.34')
           .then(reg => {
             if (typeof reg.update === 'function') {
               reg.update();
