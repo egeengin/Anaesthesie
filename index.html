@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#8D6346">
   
   <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=12.34">
-  <link rel="stylesheet" href="study.css?v=12.34">
+  <link rel="stylesheet" href="styles.css?v=12.35">
+  <link rel="stylesheet" href="study.css?v=12.35">
 </head>
 <body>
 
@@ -209,7 +209,7 @@
           </div>
           <div class="progress-header-right">
             <button type="button" id="study-btn-jump-unread" class="btn-jump-unread" style="display: none;" title="İlk okunmamış vakaya direkt git">▶ Devam Et</button>
-            <button type="button" id="study-btn-love-note" class="btn-progress-love-note" title="Ege’den küçük bir not / şiir aç" aria-label="Motivasyon ve aşk notu aç">💌</button>
+            <button type="button" id="study-btn-love-note" class="btn-progress-love-note" title="Ege’den küçük bir not / şiir aç" aria-label="Motivasyon ve aşk notu aç"><span class="melis-pulse-heart">❤️</span></button>
             <div id="study-progress-percentage" style="font-weight: 700; color: var(--primary);">%0</div>
           </div>
         </div>
@@ -2813,17 +2813,17 @@
       document.write('<script src="config.local.js" onerror="void 0;"><\/script>');
     }
   </script>
-  <script src="js/gemini_evaluator.js?v=12.34"></script>
+  <script src="js/gemini_evaluator.js?v=12.35"></script>
   <script src="js/abbreviations_data.js"></script>
-  <script src="js/exam_simulation.js?v=12.34"></script>
-  <script src="js/calculators.js?v=12.34"></script>
-  <script src="js/storage_sync.js?v=12.34"></script>
-  <script src="js/speech_engine.js?v=12.34"></script>
-  <script src="js/curriculum_engine.js?v=12.34"></script>
+  <script src="js/exam_simulation.js?v=12.35"></script>
+  <script src="js/calculators.js?v=12.35"></script>
+  <script src="js/storage_sync.js?v=12.35"></script>
+  <script src="js/speech_engine.js?v=12.35"></script>
+  <script src="js/curriculum_engine.js?v=12.35"></script>
   <script src="js/audio_manifest.js?v=1.1"></script>
   <script src="js/podcast_manifest.js?v=1.1"></script>
   <script src="questions.js?v=9.1"></script>
-  <script src="app.js?v=12.34"></script>
+  <script src="app.js?v=12.35"></script>
 
   <!-- Service Worker Registration for Offline PWA Mode -->
   <script>
@@ -2837,7 +2837,7 @@
         }
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12.34')
+        navigator.serviceWorker.register('./sw.js?v=12.35')
           .then((reg) => {
             console.log('[PWA] Service Worker registered successfully, scope:', reg.scope);
             if (typeof reg.update === 'function') {
@@ -2852,7 +2852,7 @@
   </script>
 
   <!-- Study Engine & Master View Switcher Controller -->
-  <script src="study.js?v=12.34"></script>
+  <script src="study.js?v=12.35"></script>
   <script>
     (function() {
       const btnStudy = document.getElementById('master-btn-study');

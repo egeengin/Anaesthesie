@@ -1299,9 +1299,9 @@
             ${((idx + 1) % 3 === 0) ? (() => {
               const teaserIdx = Math.floor(idx / 3) % 3;
               const teasers = [
-                '💌 Sana küçük bir not var · Aç',
-                '📜 Kısa bir şiir molası · Oku',
-                '💌 Ege’den sürpriz · Tıkla'
+                '<span class="melis-pulse-heart">❤️</span> Sana küçük bir not var · Aç',
+                '<span class="melis-pulse-heart">❤️</span> Kısa bir şiir molası · Oku',
+                '<span class="melis-pulse-heart">❤️</span> Ege’den sürpriz · Tıkla'
               ];
               return `
                 <div class="card-secret-love-row">
