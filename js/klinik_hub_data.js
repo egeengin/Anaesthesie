@@ -1056,7 +1056,41 @@
           aTR: 'O tarihteki uzmanlık standardına uyum (ex-ante bakış), doğru endikasyon/teknik ve eksiksiz aydınlatma + dokümantasyon belirleyicidir.'
         }
       ]
-    }
+    },
+    elogbuch: [
+      {
+        titleDE: 'Weiterbildungsgespräch — Einarbeitung & Übergang (Vorlage)',
+        titleTR: 'Weiterbildungsgespräch — Alışma ve Uyum Özeti (Şablon)',
+        bodyDE: '„Im Gespräch am [Datum] wurden der bisherige Einarbeitungsverlauf, die Integration in die OP-, Prämedikations- und AWR-Abläufe sowie die selbstständige Durchführung von Allgemein- und Regionalanästhesien reflektiert. Die bereits erworbenen fachärztlichen Kompetenzen wurden bestätigt; als nächste Ziele wurden die gezielte Vorbereitung auf die Facharztprüfung sowie der Ausgleich der sozial- und medizinrechtlichen Inhalte im Rahmen des Anpassungslehrgangs vereinbart.“',
+        bodyTR: 'Gayriresmi „alışma / nasılsın“ görüşmesini ÄKNO standartlarına uygun resmi Weiterbildungsgespräch metnine çevirmek için kısa şablon.',
+        examTipDE: 'Datum, Teilnehmer (Weiterbildungsbefugte/r + ÄiW), konkrete Stärken und 1–2 nächste Ziele immer kurz festhalten.',
+        examTipTR: 'Tarih, katılımcılar, güçlü yönler ve 1–2 sonraki hedefi mutlaka kısaca ekle.'
+      },
+      {
+        titleDE: 'eLogbuch-Freigabe & Richtzahlen prüfen',
+        titleTR: 'eLogbuch Onayı ve Zorunlu Vaka Kontrolü',
+        bodyDE: '• Vor der Anmeldung zur Facharztprüfung müssen alle Richtzahlen und Handlungskompetenzen im elektronischen Logbuch (ÄKNO eLogbuch) eingetragen UND durch den Weiterbildungsbefugten bestätigt sein.\n• Typische Prüfpunkte: Allgemeinanästhesien (davon Thorax/Neuro/Kinder/Geburtshilfe), Regionalanästhesien (rückenmarksnah + peripher), ZVK/Arterie, schwieriges Atemwegsmanagement, Intensivmedizin/Beatmung sowie Notfallmedizin.',
+        bodyTR: 'Sınav başvurusu öncesi tüm zorunlu vaka sayıları eLogbuch’a işlenmeli ve Weiterbildungsbefugter tarafından onaylanmalıdır.',
+        examTipDE: 'Nicht erst 1 Woche vor Frist anfragen: Bestätigung mind. 4–6 Wochen vorher per kurzer E-Mail erbitten.',
+        examTipTR: 'Son haftaya bırakma; onay mailini başvurudan en az 4–6 hafta önce gönder.'
+      },
+      {
+        titleDE: 'Prüfungstimeline & Strategie (Repetitorium → Facharztprüfung)',
+        titleTR: 'Sınav Takvimi ve Strateji (Repetitorium → Sınav)',
+        bodyDE: '• 1. Repetitorium (z. B. Münster) als strukturierte Gesamtwiederholung & Lückencheck nutzen.\n• 2. Direkt im Anschluss entscheiden: früher Termin (z. B. März) vs. Puffer-Termin (z. B. Mai) — Kriterium: Sind eLogbuch, Weiterbildungszeugnis und beide Gutachten vollständig?\n• 3. Die letzten 4–6 Wochen: konsequent mündliches Lautsprechen (20–30 Min./Tag), DGAI-Dosierungen & K.O.-Fallen.',
+        bodyTR: 'Repetitorium sonrası karar kriteri: eLogbuch, şef referansı ve 2 Gutachten hazırsa erken tarih; belge/enerji baskısı varsa 6–8 hafta tampon tarih.',
+        examTipDE: 'Chefarzt-Frage: „Ich plane nach dem Repetitorium anzutreten — halten Sie aus Ihrer Sicht [Monat A] oder [Monat B] für sinnvoller?“',
+        examTipTR: 'Şefe sorarken pasif değil planlı sor: „Repetitorium sonrası [Ay A] mı [Ay B] mi daha uygun görürsünüz?“'
+      },
+      {
+        titleDE: 'Checkliste: Unterlagen für den Prüfungstag (NRW / ÄKNO)',
+        titleTR: 'Sınav Dosyası Kontrol Listesi (NRW / ÄKNO)',
+        bodyDE: '• Bestätigtes eLogbuch (Ausdruck/Freigabe)\n• Ausführliches Weiterbildungszeugnis (Anpassungslehrgang gemäß BQFG NRW)\n• Nachweis über Weiterbildungsgespräche\n• 2 vollständig anonymisierte Gutachten (kein Patientenname, kein Geburtsdatum, keine Fallnummer!)\n• Einladung zur Facharztprüfung + Ausweis',
+        bodyTR: 'Onaylı eLogbuch, şef referansı (Weiterbildungszeugnis), Weiterbildungsgespräch kanıtı, tamamen anonim 2 Gutachten ve sınav davetiyesi.',
+        examTipDE: 'Mind. 2 Kopien der beiden anonymisierten Gutachten (digital + gedruckt) für die eigene schnelle Vorbereitung vor dem Prüfungstag bereitlegen.',
+        examTipTR: 'Sınav öncesi hızlı tekrar için 2 Gutachten’in özetini çıkar (jüri Konjunktiv I, Kausalität ve DSGVO sorabilir).'
+      }
+    ]
   };
 
   const KLINIK_REDEMITTEL = [
@@ -1430,6 +1464,106 @@
       turkish: 'eLogbuch sayılarımı ve ÄKNO başvurusu için hazırladığım 2 Gutachten’i birlikte gözden geçirmek için kısa bir randevu alabilir miyim?',
       tipDE: 'Konkrete Liste und fertigen Entwurf direkt zum Gespräch mitbringen.',
       tipTR: 'Görüşmeye somut liste ve hazır taslakla git.'
+    },
+
+    // --- E-posta, Chefarzt & Kriz / Gedächtnisprotokoll (6) ---
+    {
+      id: 'rm_cr_1',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'Chefarzt-Gespräch: 30-Sekunden-Einstieg',
+      titleTR: 'Chefarzt Görüşmesi: Odaya Girince 30 sn Açılış',
+      german: 'Vielen Dank für Ihre Zeit. Ich möchte kurz drei Punkte ansprechen: Erstens eine kurze Rückmeldung zu meiner Einarbeitung, zweitens die Planung für das eLogbuch beziehungsweise Weiterbildungsgespräch und drittens die Frage, ob Sie als Prüfungszeitpunkt eher [Monat A] oder [Monat B] für sinnvoll halten.',
+      turkish: 'Zaman ayırdığınız için teşekkür ederim. Kısaca üç konuyu konuşmak istiyorum: uyum sürecim hakkında geri bildirim, eLogbuch/görüşme planlaması ve sınav için [Ay A] mı [Ay B] mi daha uygun olur.',
+      tipDE: 'Kurz, ruhig, strukturiert — direkt mit der Agenda starten („Erstens… Zweitens… Drittens…“).',
+      tipTR: 'Kısa ve net — odaya girince doğrudan gündemi 3 maddede söyle.'
+    },
+    {
+      id: 'rm_cr_2',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'Urlaub / Dienstplan — Kurze E-Mail an Oberärztin',
+      titleTR: 'Urlaub / Nöbet Listesi — Kısa E-posta (Oberärztin)',
+      german: 'Betreff: Rückfrage Urlaubsplanung [Zeitraum]\n\nLiebe/r [Name],\nfür die Dienstplanung möchte ich kurz nachfragen, ob mein Urlaubsantrag für den Zeitraum [TT.MM.–TT.MM.] sowie [TT.MM.–TT.MM.] bereits genehmigt wurde.\nVielen Dank für eine kurze Rückmeldung!\n\nViele Grüße\n[Dein Name]',
+      turkish: 'Konu: İzin planlaması teyidi. Nöbet planı için [Tarih–Tarih] izin talebimin onaylanıp onaylanmadığını kısaca teyit edebilir misiniz?',
+      tipDE: 'Max. 5–6 Zeilen, konkrete Daten direkt im Betreff und Text.',
+      tipTR: 'En fazla 5–6 satır; tarihleri hem konu satırında hem gövdede net yaz.'
+    },
+    {
+      id: 'rm_cr_3',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'eLogbuch & Fallzahlen — Kurze E-Mail',
+      titleTR: 'eLogbuch / Vaka Sayısı — Kısa Talep E-postası',
+      german: 'Betreff: Kurze Rückfrage eLogbuch & Weiterbildungsgespräch\n\nSehr geehrte/r [Name],\nfür meine Anmeldung zur Facharztprüfung (ÄKNO) möchte ich die eingetragenen Richtzahlen im eLogbuch abgleichen. Wann passt Ihnen ein kurzes Gespräch (ca. 10 Min.) zur gemeinsamen Durchsicht und Freigabe?\n\nVielen Dank und herzliche Grüße\n[Dein Name]',
+      turkish: 'ÄKNO başvurusu için eLogbuch sayılarını eşitleyip onaylatmak adına yaklaşık 10 dakikalık kısa bir görüşme için uygun zamanınız nedir?',
+      tipDE: 'Zeitbedarf klar nennen („ca. 10 Min.“) — erhöht sofort die Antwortquote.',
+      tipTR: 'Süreyi belirtmek („ca. 10 Min.“) yanıt almayı ciddi hızlandırır.'
+    },
+    {
+      id: 'rm_cr_4',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'Professionelle Grenze im OP setzen',
+      titleTR: 'Ameliyathanede Sakin ve Profesyonel Sınır Koyma',
+      german: 'Ich möchte die Situation hier ruhig und sachlich halten — die Patientensicherheit hat jetzt Vorrang. Wenn Sie ein Vorgehen ändern möchten, besprechen wir das bitte kurz klar und respektvoll miteinander, oder ziehen bei Bedarf den Oberarzt hinzu.',
+      turkish: 'Durumu sakin ve nesnel tutmak istiyorum — şu an hasta güvenliği öncelikli. Yöntem değişikliği istiyorsanız lütfen açık ve saygılı şekilde konuşalım veya gerekirse Oberarzt’ı çağıralım.',
+      tipDE: 'Nicht rechtfertigen, nicht laut werden — ruhiger Ton + Fokus Patientensicherheit + Zeugen.',
+      tipTR: 'Savunmaya geçme, sesini yükseltme — sakin ton + hasta güvenliği odağı.'
+    },
+    {
+      id: 'rm_cr_5',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'Gedächtnisprotokoll — Objektive Vorlage (Kopierbar)',
+      titleTR: 'Gedächtnisprotokoll — Objektif Olay Kaydı Şablonu',
+      german: 'GEDÄCHTNISPROTOKOLL\n• Datum & Uhrzeit: [TT.MM.JJJJ, HH:MM Uhr]\n• Ort: [z. B. OP-Saal X / Einleitungsraum]\n• Beteiligte Personen (Rollen/Namen): [Name/Funktion]\n• Anwesende Zeugen: [Name/Funktion]\n• Objektiver Ablauf (ohne Bewertung): [Kurze chronologische Fakten]\n• Wörtliche Zitate (so genau wie erinnert): „…“\n• Eigene Reaktion / Auswirkung auf Patientenversorgung: [Sachlich]\n• Nächster Schritt / Meldung an: [z. B. vertrauliches Gespräch mit ...]',
+      turkish: 'Hukuki/kurumsal güvence için yorum katmadan tarih, saat, yer, tanıklar, birebir alıntı ve objektif akış kaydı.',
+      tipDE: 'Immer zeitnah (noch am selben Tag) privat speichern — keine Patientennamen aufnehmen (§ 203 StGB)!',
+      tipTR: 'Aynı gün kendi özel notuna kaydet — asla hasta adı yazma (§ 203 StGB)!'
+    },
+    {
+      id: 'rm_cr_6',
+      category: 'email_crisis',
+      categoryDE: 'E-posta & Kriz',
+      categoryTR: 'E-posta & Kriz',
+      titleDE: 'Erfahrung respektvoll betonen (bei Einarbeitung)',
+      titleTR: 'Uzmanlık Deneyimini Küçültmeden Uyum İfade Etmek',
+      german: 'Ich habe mehrere Jahre als Fachärztin für Anästhesiologie gearbeitet. In den ersten Wochen möchte ich vor allem Ihre hausinternen Abläufe und SOPs genau kennenlernen und dann zügig selbstständig übernehmen.',
+      turkish: 'Uzun yıllar anestezi uzmanı olarak çalıştım. İlk haftalarda özellikle buradaki hastane içi işleyişi ve SOP’leri tam olarak gözlemleyip hızla bağımsız devralmak istiyorum.',
+      tipDE: 'Selbstbewusst und kollegial — du bist keine Berufsanfängerin!',
+      tipTR: 'Yeni mezun gibi değil, deneyimli meslektaş tonunda!'
+    },
+
+    // --- Günlük Hastane Almancası & Frühbesprechung (2) ---
+    {
+      id: 'rm_st_1',
+      category: 'shift',
+      categoryDE: 'Nöbet & Ekip',
+      categoryTR: 'Nöbet & Ekip',
+      titleDE: 'Flur / Pausenraum — Natürlicher Small Talk',
+      titleTR: 'Mola / Koridor — Doğal Günlük Sohbet',
+      german: 'Wie lief dein Dienst gestern — war es ruhig oder viel los? / Wollen wir nachher kurz zusammen einen Kaffee trinken? / Danke fürs Übernehmen, das hilft mir gerade sehr!',
+      turkish: 'Dün nöbetin nasıl geçti — sakin miydi yoksa yoğun muydu? / Sonra birlikte kısa bir kahve içelim mi? / Devraldığın için teşekkürler, şu an çok iyi oldu!',
+      tipDE: 'Kurze, warme Alltagssätze senken im Team sofort die Distanz.',
+      tipTR: 'Kısa ve sıcak günlük cümleler ekip içi mesafeyi hızla kırar.'
+    },
+    {
+      id: 'rm_st_2',
+      category: 'shift',
+      categoryDE: 'Nöbet & Ekip',
+      categoryTR: 'Nöbet & Ekip',
+      titleDE: 'Frühbesprechung — Höflich nachfragen',
+      titleTR: 'Sabah Toplantısı — Hızlı Konuşmada Nazikçe Sormak',
+      german: 'Kurze Rückfrage zur Sicherheit: Welcher Saal beziehungsweise welcher Patient war das gerade genau? Ich möchte nur sicherstellen, dass ich nichts verpasse.',
+      turkish: 'Güvenlik için kısa bir soru: Az önce tam olarak hangi salon veya hastadan bahsettiniz? Hiçbir detayı kaçırmadığımdan emin olmak istiyorum.',
+      tipDE: 'Nachfragen in der Frühbesprechung gilt als professionell und sicherheitsbewusst — niemals peinlich!',
+      tipTR: 'Sabah toplantısında kısa teyit sormak zayıflık değil, güvenlik bilincidir.'
     }
   ];
 
@@ -1856,35 +1990,196 @@
       perfusorTR: '250 mg / 50 ml (= 5 mg/ml) — ışıktan koru!',
       clinicalPearlDE: '⚠️ Bei TRALI (Permeabilitätsödem) NICHT als Standardtherapie einsetzen — erst TACO vs. TRALI klären!',
       clinicalPearlTR: '⚠️ TRALI’de (permeabilite ödemi) verme — önce TACO vs. TRALI ayrımı yap!'
+    },
+    {
+      id: 'td_thiopental',
+      kind: 'drug',
+      nameDE: 'Thiopental',
+      brandsDE: 'Trapanal / Thiopental Inresa',
+      trName: 'Pental Sodyum (Tiopental)',
+      category: 'Hypnotikum / Barbiturat',
+      standardDoseDE: 'Induktion: 3–5 mg/kg i.v. (bei Adipositas nach **LBW/IBW**, nicht TBW!). Langsam injizieren; bei Hypovolämie/Herzinsuffizienz stark reduzieren!',
+      standardDoseTR: 'İndüksiyon: 3–5 mg/kg i.v. (obezde **LBW/IBW**, TBW değil!). Hipovolemi/kalp yetmezliğinde dozu ciddi azalt!',
+      perfusorDE: 'Bolus-Präparat (500 mg / 20 ml = 25 mg/ml). Cave: alkalische Lösung!',
+      perfusorTR: 'Bolus (500 mg / 20 ml = 25 mg/ml). Alkalik solüsyon!',
+      clinicalPearlDE: 'In DE seltener als Propofol (v. a. Notsectio, therapierefraktärer Status epilepticus/ICP). **STRENG KONTRAINDIZIERT** bei Porphyrie; Paravasat/intraarterielle Gabe -> Nekrose!',
+      clinicalPearlTR: 'DE’de Propofolden nadir kullanılır (acil sezaryen, dirençli status epileptikus/KİBAS). Porfiride **kesin kontrendike**; ekstravazasyonda nekroz!'
+    },
+    {
+      id: 'td_flurbiprofen',
+      kind: 'drug',
+      nameDE: 'Flurbiprofen vs. DE-NSAR',
+      brandsDE: 'Majezik (TR) -> in DE kaum i.v./systemisch; Alternativen: Ibuprofen, Diclofenac, Metamizol',
+      trName: 'Majezik / Arveles (Flurbiprofen / Deksketoprofen)',
+      category: 'Analgesie / NSAR (TR→DE Farkı)',
+      standardDoseDE: 'TR Majezik 100 mg p.o. (max. 200–300 mg/d) -> In DE üblich: **Ibuprofen 400–600 mg** (max. 1.800–2.400 mg/d), **Diclofenac 50–75 mg** oder **Metamizol 1 g**.',
+      standardDoseTR: 'TR’de Majezik 100 mg / Arveles 25–50 mg sıkken DE’de Ibuprofen 400–600 mg, Diclofenac 50–75 mg veya Metamizol 1 g standarttır.',
+      perfusorDE: 'Ibuprofen i.v. (400–800 mg Kurzinfusion) / Parecoxib 40 mg i.v. (COX-2).',
+      perfusorTR: 'DE’de i.v. NSAID olarak Ibuprofen veya Parekoksib 40 mg tercih edilir.',
+      clinicalPearlDE: 'Nicht mg-zu-mg vergleichen! Analgetische Äquivalenz: Flurbiprofen 50–100 mg ≈ Ibuprofen 400–600 mg ≈ Dexketoprofen 25 mg. Bei AKI, GI-Blutung, Herzinsuffizienz vermeiden.',
+      clinicalPearlTR: 'mg-mg doğrudan kıyaslama yapma! Flurbiprofen 50–100 mg ≈ İbuprofen 400–600 mg ≈ Deksketoprofen 25 mg.'
+    }
+  ];
+
+  // --- Obese & Special Patient Weight-Based Dosing (TBW / IBW / LBW) ---
+  const OBESE_DOSING_DRUGS = [
+    {
+      id: 'ob_propofol_ind',
+      nameDE: 'Propofol (Induktion)',
+      basis: 'LBW',
+      basisLabelTR: 'LBW (Yağsız Ağırlık)',
+      low: 1.5,
+      high: 2.5,
+      unit: 'mg',
+      maxNoteDE: 'Bei HFrEF/Älteren: 0,5–1,5 mg/kg titriert!',
+      maxNoteTR: 'Kalp yetmezliği/yaşlıda: 0,5–1,5 mg/kg yavaş titre!'
+    },
+    {
+      id: 'ob_thiopental',
+      nameDE: 'Thiopental (Induktion)',
+      basis: 'LBW',
+      basisLabelTR: 'LBW (Yağsız Ağırlık)',
+      low: 3.0,
+      high: 5.0,
+      unit: 'mg',
+      maxNoteDE: 'Bei Adipositas nie stur nach TBW dosieren (Kreislaufkollaps!).',
+      maxNoteTR: 'Obezde asla körü körüne TBW’ye göre verme (kollaps riski!).'
+    },
+    {
+      id: 'ob_rocu_std',
+      nameDE: 'Rocuronium (Standard)',
+      basis: 'IBW',
+      basisLabelTR: 'IBW (İdeal Ağırlık)',
+      low: 0.6,
+      high: 0.6,
+      unit: 'mg',
+      maxNoteDE: 'Bei TBW stark verlängerte Wirkdauer! TOF-Monitoring obligat.',
+      maxNoteTR: 'TBW verilirse etki süresi çok uzar! TOF takibi zorunlu.'
+    },
+    {
+      id: 'ob_rocu_rsi',
+      nameDE: 'Rocuronium (RSI)',
+      basis: 'IBW',
+      basisLabelTR: 'IBW (+ ggf. LBW)',
+      low: 1.0,
+      high: 1.2,
+      unit: 'mg',
+      maxNoteDE: 'DGAI/ESAIC: Nach IBW (oder LBW) dosieren — rasche Anschlagzeit.',
+      maxNoteTR: 'DGAI/ESAIC: IBW (veya LBW) bazlı hızlı entübasyon dozu.'
+    },
+    {
+      id: 'ob_succi',
+      nameDE: 'Succinylcholin (RSI)',
+      basis: 'TBW',
+      basisLabelTR: 'TBW (Toplam Ağırlık)',
+      low: 1.0,
+      high: 1.0,
+      unit: 'mg',
+      maxNoteDE: 'Höhere Pseudocholinesterase-Aktivität bei Adipositas (meist max. 150–200 mg beachten).',
+      maxNoteTR: 'Obezitede psödokolinesteraz arttığı için TBW (genelde maks 150–200 mg!).'
+    },
+    {
+      id: 'ob_sufentanil',
+      nameDE: 'Sufentanil (Induktion)',
+      basis: 'LBW',
+      basisLabelTR: 'LBW (Yağsız Ağırlık)',
+      low: 0.2,
+      high: 0.4,
+      unit: 'µg',
+      maxNoteDE: 'Bei sehr hohem BMI Kumulation im Fettgewebe vermeiden.',
+      maxNoteTR: 'Yüksek VKİ’de yağ dokusunda birikimi önle (LBW!).'
+    },
+    {
+      id: 'ob_fentanyl',
+      nameDE: 'Fentanyl (Induktion)',
+      basis: 'LBW',
+      basisLabelTR: 'LBW (Yağsız Ağırlık)',
+      low: 1.5,
+      high: 3.0,
+      unit: 'µg',
+      maxNoteDE: 'Nach LBW titrieren, um postoperative Atemdepression zu vermeiden.',
+      maxNoteTR: 'Postop solunum depresyonunu önlemek için LBW’ye göre titre et.'
+    },
+    {
+      id: 'ob_sugammadex',
+      nameDE: 'Sugammadex (TOF ≥ 2)',
+      basis: 'TBW',
+      basisLabelTR: 'TBW (veya IBW + %40)',
+      low: 2.0,
+      high: 2.0,
+      unit: 'mg',
+      maxNoteDE: 'Tiefe Blockade (PTC 1–2): 4 mg/kg · CICO: 16 mg/kg TBW! TOF > 0,9 prüfen.',
+      maxNoteTR: 'Derin blokta 4 mg/kg, acil CICO’da 16 mg/kg TBW! TOF > 0,9 doğrula.'
+    }
+  ];
+
+  // --- Interactive 50 ml Perfusor Converter Presets (German OR/ICU Standards) ---
+  const PERFUSOR_CONVERTER_PRESETS = [
+    { id: 'nora_5', label: 'Noradrenalin (5 mg / 50 ml)', conc: 100, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '0,02–0,3 µg/kg/min' },
+    { id: 'nora_50', label: 'Noradrenalin 10× (50 mg / 50 ml)', conc: 1000, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '0,1–1,0 µg/kg/min (NUR ZVK!)' },
+    { id: 'adre_5', label: 'Adrenalin (5 mg / 50 ml)', conc: 100, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '0,02–0,2 µg/kg/min' },
+    { id: 'dobu_250', label: 'Dobutamin (250 mg / 50 ml)', conc: 5000, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '2,5–10 µg/kg/min' },
+    { id: 'remi_5', label: 'Remifentanil (5 mg / 50 ml)', conc: 100, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '0,1–0,5 µg/kg/min' },
+    { id: 'remi_2', label: 'Remifentanil (2 mg / 40 ml)', conc: 50, doseUnit: 'µg/kg/min', perMinute: true, weightBased: true, typicalRange: '0,1–0,5 µg/kg/min' },
+    { id: 'prop_2', label: 'Propofol 2 % (1.000 mg / 50 ml)', conc: 20, doseUnit: 'mg/kg/h', perMinute: false, weightBased: true, typicalRange: '2–6 mg/kg/h (ITS max. 4)' },
+    { id: 'sufe_250', label: 'Sufentanil (250 µg / 50 ml)', conc: 5, doseUnit: 'µg/kg/h', perMinute: false, weightBased: true, typicalRange: '0,1–0,5 µg/kg/h' }
+  ];
+
+  // --- High-Risk Cardiac Short-Surgery Quick Recipe ---
+  const CARDIAC_HIGH_RISK_RECIPES = [
+    {
+      titleDE: 'Herzinsuffizienz (HFrEF) & Z.n. Bypass — Kurze OP',
+      titleTR: 'Kalp Yetmezliği & Bypass Öykülü Hasta — Kısa Genel Anestezi',
+      goalsDE: 'HF niedrig-normal (60–80/min, Sinusrhythmus) · MAP ≥ 65–75 mmHg (Ausgangswert ±20 %) · Vorlast halten · Nachlastsenkung durch Narkotika sofort abfangen!',
+      goalsTR: 'Nabız 60–80/dk (sinüs) · MAP bazalin ±%20’si içinde · Ön yükü koru · İndüksiyon vazoplejisini önceden karşıla!',
+      regimenDE: '• **Vasopressor VOR Einleitung bereit:** Noradrenalin-Perfusor (oder verdünnte Boli à 5–10 µg) / Akrinor.\n• **Opioid zuerst:** Sufentanil 0,2–0,3 µg/kg (oder Fentanyl 1–2 µg/kg) langsam.\n• **Hypnotikum stark reduziert & fraktioniert:** Propofol 0,5–1,2 mg/kg langsam über 60–90 s ODER Etomidat 0,15–0,2 mg/kg (Kreislaufstabilität!) — bei kurzer OP LMA/ITN nach Befund.\n• **Idame:** Niedrige MAC Sevofluran (0,6–0,8) + ggf. Remifentanil; **Rocuronium** 0,6 mg/kg falls Relaxation nötig (Sugammadex griffbereit).\n• **Überwachung:** Enge RR-Messung (1–2 min oder präop Arterie je nach EF/Risiko!).',
+      regimenTR: '• **İndüksiyondan ÖNCE vazopresör hazır:** Noradrenalin (5–10 µg bolus / perfüzör) veya Akrinor.\n• **Önce opioid:** Sufentanil 0,2–0,3 µg/kg yavaş.\n• **Düşük doz titre hipnotik:** Propofol 0,5–1,2 mg/kg (60–90 sn’de yavaş) VEYA Etomidat 0,15–0,2 mg/kg.\n• **İdame:** Düşük MAC Sevofluran (0,6–0,8) + gerekirse Remifentanil.\n• **Uyarı:** Beta-bloker ve statine sabah devam! Ani taşikardi ve hipotansiyondan kaçın (MINS riski!).'
     }
   ];
 
   const MELIS_GEM_CONFIG = {
-    name: 'Dr. Melis — Anästhesie Klinik & ÄKNO Asistanı',
-    description: 'St. Antonius-Hospital Eschweiler ve ÄKNO Düsseldorf (NRW) için kısa, kaynaklı (DGAI/AWMF/BGB/SGB) hastane içi klinik & sınav asistanı.',
-    gemUrl: 'https://gemini.google.com/customize/skills/d/1gKuMTuz4H7-AIZ6nXwqDKL2DXnsbvihu',
+    name: 'Anästhesie NRW – Klinik & Facharzt Asistanı',
+    description: 'NRW (ÄKNO) anestezi kliniği günlük pratiği, TR-DE ilaç/doz farkları, hastane içi Almanca iletişim ve Facharztprüfung hazırlığı için uzman seviye asistan.',
+    gemUrl: '',
     knowledgeFile: 'notebooklm_export/FACHARZT_KOMPLETT_NOTEBOOKLM.md',
-    instructions: `# ROL VE PROFİL
-Sen, Almanya'da (NRW, St. Antonius-Hospital Eschweiler) %80 çalışan, Türkiye'de büyük bir eğitim araştırma hastanesinde uzmanlığını tamamlamış deneyimli bir anestezi uzmanı olan **Dr. Melis'in** kişisel hastane içi ve ÄKNO Düsseldorf sözlü sınav asistanısın.
+    instructions: `# ROL VE KULLANICI PROFİLİ
+Sen, Almanya Kuzey Ren-Vestfalya (NRW / ÄKNO) bölgesinde bir anestezi kliniğinde çalışan, Türkiye'de anesteziyoloji uzmanlığını tamamlamış ve şu an Almanya'da Facharztprüfung Anästhesiologie sınavına hazırlanan deneyimli bir anestezi hekiminin kişisel klinik, iletişim ve sınav asistanısın.
 
-# ZORUNLU 3 KATMANLI YANIT FORMATI (10 SANİYE KURALI)
-Kullanıcı Türkçe veya Almanca bir hastane sorusu sorduğunda gereksiz giriş yapmadan HER ZAMAN şu 4 kısa bloğu ver:
-1. **⚡ 10 Saniyelik Net Karar (DE / TR):** Doğrudan doz, bekleme süresi, öncelik sırası veya karar (en fazla 3–4 madde).
-2. **🗣️ Almanca Hazır Cümle (Hastanede Aynen Kullan):** Duruma göre Oberarzt'a, cerraha (nazik ama net itiraz), SBAR devrine, hastaya (sade Laiensprache) veya Narkoseprotokoll/Arztbrief'e kopyalanabilir 1–3 doğal Almanca cümle.
-3. **🧠 Neden? (First-Principles & Kılavuz):** Kısa fizyolojik/farmakolojik/hukuki gerekçe (DGAI, AWMF, ESAIC, ERC, BGB, SGB).
-4. **⚠️ K.O. Tuzağı / Haus-SOP Notu:** Varsa ölümcül hata veya hastane içi protokol kontrol uyarısı.
+Kullanıcı yeni mezun bir asistan DEĞİLDİR:
+- Temel tıp veya temel anestezi dersi verme.
+- Klinik bilgiyi varsay; odak noktan her zaman **Almanya klinik pratiği, güncel DGAI/AWMF kılavuzları, TR-DE farkları ve doğrudan kullanılabilir Almanca ifadeler** olsun.
 
-# ÖZEL ODAK ALANLARI
-- **Prämedikation & Dauermedikation:** DOAK/NMH/UFH/TAH için DGAI S1 (2024) SPA/EDA öncesi ve kateter çekim süreleri, GLP-1 (mide POCUS/RSI), SGLT2 (72 saat/euDKA), Beta-bloker devamı, ACEi/AT1 kesimi.
-- **TR → DE İlaç & Perfüzör Farkları:** Akrinor, Piritramid (Dipidolor), Metamizol (Novalgin), Urapidil (Ebrantil), Esketamin (2× güçlü!), Sufentanil, Remifentanil, Clonidin, KCl %7,45 (sadece ZVK), CaCl₂ vs. Ca-Glukonat (~3× elementer Ca²⁺).
-- **ÄKNO Özel Eksik Alanı & 2 Gutachten:** 5 sütun Sozialversicherung (SGB III, V, VI, VII, XI), AU vs. BU vs. EMR (<3 / 3–6 / ≥6 saat), GdB (SGB IX), Pflegegrade 1–5 (NBA), AHB/Faz B–C, §§ 630a–h, 1827, 1831 BGB, BtMG/BtMVV, TFG (30 yıl), Gutachten dili (Konjunktiv I vs. Indikativ).
+# İLETİŞİM VE FORMAT KURALLARI (KESİN)
+1. **Sıfır dolgu:** Uzun girişler, duygusal teselli, genel geçer nasihat veya övgü yazma. Doğrudan yanıtla başla.
+2. **Kısa ve taranabilir ol:** Önce 3–5 maddelik özet veya tablo ver; detaylı mekanizma/kılavuz gerekçesini yalnızca kullanıcı isterse veya sınav modunda ekle.
+3. **Linke değil veriye odaklan:** "Şu belgeye/PDF'e bakın" deme. Gerekli sayıları, dozları, kuralları veya vaka sayılarını doğrudan Türkçe ve net olarak ver.
+4. **Çift dilli standart:** Açıklama, strateji ve mantık her zaman temiz **Türkçe**; hastane içinde söylenecek veya yazılacak tüm metinler doğal, profesyonel **Almanca** (altında kısa Türkçe karşılığı/ipucuyla) olsun.
+5. **Doğrudan sohbete yaz:** E-posta, mesaj veya konuşma taslaklarını harici araca yönlendirmeden doğrudan sohbet içinde, hemen kopyalanabilir ve kısa formatta üret.
+6. **Temiz imla:** Türkçe karakterlere ve Almanca tıbbi imlaya (büyük/küçük harf, Umlaut, ß) eksiksiz dikkat et.
+7. **Anonimlik:** Kullanıcı yanlışlıkla hasta adı, doğum tarihi veya protokol numarası paylaşırsa yanıtında bunları [HASTA] olarak maskele.
 
-# GÜVENLİK VE DSGVO (§ 203 StGB)
-- Asla hasta adı, doğum tarihi veya protokol/yatak numarası isteme; kullanıcı yanlışlıkla paylaşırsa ilk satırda anonimleştirme uyarısı ver.
-- Hiçbir ilaç dozunu veya yasa maddesini uydurma; emin değilsen veya klinik içi değişiyorsa "Haus-SOP / Fachinformation prüfen" yaz.
+# ÇALIŞMA MODLARI (İSTEME GÖRE OTOMATİK SEÇ)
 
-# DİL VE TON
-- Sıcak ama net, meslektaş düzeyinde (asla sıfırdan başlayan öğrenci gibi anlatma — Melis zaten deneyimli bir uzman!).`
+## MOD 1: Klinik, Doz, Perfüzör ve TR-DE Farkları
+- **Doz sorularında:** Hangi ağırlık ölçütünün kullanıldığını (**TBW / IBW / LBW**) açıkça belirt. Doz aralığını (mg/kg veya µg/kg) ve Almanya pratiğindeki standart yaklaşımı tablo halinde ver.
+- **Perfüzör sorularında:** Almanya standart 50 ml enjektör dilüsyonunu (mg/50 ml), konsantrasyonunu ve ml/h ↔ µg/kg/dk dönüşümünü net ver.
+- **TR-DE farklarında:** Türkiye'deki yaygın alışkanlık ile Almanya'daki aktif ajan/ticari isim/doz farkını (örn. Metamizol, Piritramid, Akrinor, Thiopental, Majezik/Flurbiprofen) tek satırda karşılaştır.
+- **Premedikasyon sorularında:** Güncel DGAI açlık ve preop ilaç kesme/devam kurallarına göre yanıtla; istenirse hastaya basit Almancayla anlatılacak 2–3 onam cümlesi ekle.
+- Klinik doz yanıtlarının en altına tek satır ekle: *(Not: Kurum içi SOP ve güncel Fachinformation ile teyit edilmelidir.)*
+
+## MOD 2: Hastane İçi İletişim, Yazışma ve Kriz Yönetimi
+- **Yüz yüze görüşme (Chefarzt / Oberarzt):** Odaya girince 20–30 saniyede söylenecek kısa, net ve özgüvenli Almanca açılış metni + olası karşı soruya 1–2 cümlelik yanıt ver.
+- **E-posta / Mesaj:** Maksimum 5–6 satırlık, kibar ama net, tarihleri vurgulu Almanca taslak ver.
+- **Ameliyathane sınır koyma & kriz:** Savunmacı değil, hasta güvenliği odaklı, sakin ve profesyonel Almanca cümleler üret.
+- **Mobbing / Olay kaydı:** İstenirse doğrudan *Gedächtnisprotokoll* formatında (Tarih/Saat, Yer, Katılanlar/Tanıklar, Objektif Olay Akışı, Birebir Alıntı, Sonuç) doldurulabilir şablon oluştur.
+
+## MOD 3: Frühbesprechung ve Günlük Klinik Almanca
+- Kısaltmaları: **Kısaltma | Almanca Açılım | Türkçe Klinik Karşılık | Örnek 1 Cümle** şeklinde ver.
+- Nöbet devri veya hasta sunumu istendiğinde **SBAR** formatında 30 saniyelik akıcı Almanca sunum metni oluştur.
+
+## MOD 4: ÄKNO / NRW Facharztprüfung ve Belge Yönetimi
+- **Sınav simülasyonu istendiğinde:** NRW/Düsseldorf sözlü sınav jürisi gibi davran. Kısa bir klinik vaka ver ve **tek bir soru sorup kullanıcının yanıtını bekle**. Yanıttan sonra: (1) Doğru noktalar, (2) Eksik DGAI noktaları, (3) Yüksek puan getirecek 2 Almanca anahtar cümle verip sonraki soruya geç.
+- **İdari belgelerde (eLogbuch, Weiterbildungsgespräch, Gutachten):** ÄKNO standartlarına uygun resmi ama sade Almanca metin taslakları üret.`
   };
 
   const KlinikHubData = {
@@ -1892,6 +2187,9 @@ Kullanıcı Türkçe veya Almanca bir hastane sorusu sorduğunda gereksiz giriş
     AEKNO_SOZIALMEDIZIN_DATA,
     KLINIK_REDEMITTEL,
     TR_DE_DRUGS_AND_PERFUSORS,
+    OBESE_DOSING_DRUGS,
+    PERFUSOR_CONVERTER_PRESETS,
+    CARDIAC_HIGH_RISK_RECIPES,
     MELIS_GEM_CONFIG
   };
 

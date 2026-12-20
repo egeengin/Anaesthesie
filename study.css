@@ -4018,6 +4018,138 @@ dialog.kh-dialog::backdrop {
   white-space: nowrap;
 }
 
+.kh-calc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kh-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kh-calc-grid-perf {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kh-field-wide {
+  grid-column: 1 / -1;
+}
+
+.kh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary, #475569);
+}
+
+.kh-num-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  background: var(--bg-secondary, #ffffff);
+  color: var(--text-primary, #1e293b);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.kh-metric-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kh-metric-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-primary, #faf7f2);
+}
+
+.kh-metric-chip span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  text-transform: uppercase;
+}
+
+.kh-metric-chip strong {
+  font-size: 0.95rem;
+  color: var(--text-primary, #1e293b);
+}
+
+.kh-metric-accent {
+  border-color: var(--accent, #2563eb);
+  background: color-mix(in srgb, var(--accent, #2563eb) 8%, var(--bg-primary, #faf7f2));
+}
+
+.kh-dosing-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+}
+
+.kh-dosing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.kh-dosing-table th,
+.kh-dosing-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kh-dosing-table th {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--text-muted, #64748b);
+  background: var(--bg-primary, #faf7f2);
+  white-space: nowrap;
+}
+
+.kh-dosing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kh-table-note {
+  font-size: 0.73rem;
+  margin-top: 2px;
+  color: var(--text-muted, #64748b);
+}
+
+.kh-details-more {
+  margin-top: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--bg-primary, #faf7f2);
+}
+
+.kh-details-more summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary, #475569);
+}
+
+.kh-details-grid {
+  margin-top: 8px;
+}
+
 @media (max-width: 640px) {
   dialog.kh-dialog {
     width: 100vw;
@@ -4029,6 +4161,15 @@ dialog.kh-dialog::backdrop {
 
   .kh-info-grid {
     grid-template-columns: 1fr;
+  }
+
+  .kh-calc-grid,
+  .kh-calc-grid-perf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kh-metric-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .kh-panel-inner {

@@ -3,7 +3,7 @@
  * Strategy: Network-First with Cache Fallback for instant updates and reliable offline operation
  */
 
-const CACHE_NAME = 'facharzt-cache-v12.37'; // upgraded from facharzt-cache-v12.36 - Klinik-Hub (AI, Premed, ÄKNO Sozialmedizin/Gutachten, Redemittel, TR-DE)
+const CACHE_NAME = 'facharzt-cache-v12.38'; // upgraded from facharzt-cache-v12.37 - Klinik-Hub Phase 2 (TBW/IBW/LBW, Perfusor, Chefarzt/Email/Crisis, eLogbuch)
 const CORE_ASSETS = [
   './',
   './index.html',

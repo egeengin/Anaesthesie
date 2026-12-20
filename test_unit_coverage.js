@@ -494,8 +494,8 @@ global.navigator = {
   const khDataUnit = require('./js/klinik_hub_data.js');
   const khCtrlUnit = require('./js/klinik_hub.js');
   assert(khDataUnit.PREMED_MEDICATIONS.length >= 34);
-  assert(khDataUnit.KLINIK_REDEMITTEL.length >= 30);
-  assert(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS.length >= 30);
+  assert(khDataUnit.KLINIK_REDEMITTEL.length >= 38);
+  assert(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS.length >= 32);
   assert.strictEqual(khCtrlUnit.formatSafeInline('**Achtung**\n<ok>'), '<strong>Achtung</strong><br>&lt;ok&gt;');
   assert.strictEqual(khCtrlUnit.filterPremedMedications(khDataUnit.PREMED_MEDICATIONS, 'ozempic').length, 1);
   assert.strictEqual(khCtrlUnit.filterRedemittel(khDataUnit.KLINIK_REDEMITTEL, 'schweigepflicht').length, 1);
@@ -503,6 +503,12 @@ global.navigator = {
   assert(khCtrlUnit.filterTrDeItems(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS, abbrList, 'zvk', 'perfusor').length >= 1);
   assert(khCtrlUnit.filterTrDeItems(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS, abbrList, 'gdb', 'abbr').length === 1);
   assert(khCtrlUnit.buildDialogInnerMarkup().includes('role="tablist"'));
+  assert(khCtrlUnit.buildDialogInnerMarkup().includes('data-kh-tab="dosing"'));
+  const wFemale = khCtrlUnit.calculateWeights(120, 165, 'f');
+  assert(wFemale.tbw === 120 && wFemale.ibw < 60 && wFemale.lbw > 45 && wFemale.lbw < 75);
+  const propPreset = khDataUnit.PERFUSOR_CONVERTER_PRESETS.find(p => p.id === 'prop_2');
+  assert.strictEqual(khCtrlUnit.convertPerfusorRate(propPreset, 14, 'ml_to_dose', 70), 4);
+  assert.strictEqual(khCtrlUnit.convertPerfusorRate(propPreset, 4, 'dose_to_ml', 70), 14);
 
   const seenUrls = [];
   let aiCallCount = 0;

@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#8D6346">
   
   <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=12.37">
-  <link rel="stylesheet" href="study.css?v=12.37">
+  <link rel="stylesheet" href="styles.css?v=12.38">
+  <link rel="stylesheet" href="study.css?v=12.38">
 </head>
 <body>
 
@@ -2837,6 +2837,7 @@
       </header>
       <div class="kh-tablist" role="tablist" aria-label="Klinik-Hub Bölümleri">
         <button type="button" role="tab" id="kh-tab-assistant" data-kh-tab="assistant" aria-selected="true" tabindex="0">🩺 AI Asistan</button>
+        <button type="button" role="tab" id="kh-tab-dosing" data-kh-tab="dosing" aria-selected="false" tabindex="-1">⚖️ Doz &amp; Perfüzör</button>
         <button type="button" role="tab" id="kh-tab-premed" data-kh-tab="premed" aria-selected="false" tabindex="-1">💊 Prämed &amp; İlaç</button>
         <button type="button" role="tab" id="kh-tab-sozial" data-kh-tab="sozial" aria-selected="false" tabindex="-1">⚖️ ÄKNO &amp; Gutachten</button>
         <button type="button" role="tab" id="kh-tab-redemittel" data-kh-tab="redemittel" aria-selected="false" tabindex="-1">🗣️ Cep Cümleleri</button>
@@ -2845,6 +2846,9 @@
       <div class="kh-panels">
         <div role="tabpanel" id="kh-panel-assistant" aria-labelledby="kh-tab-assistant" data-kh-panel="assistant">
           <div class="kh-panel-inner" id="kh-inner-assistant"></div>
+        </div>
+        <div role="tabpanel" id="kh-panel-dosing" aria-labelledby="kh-tab-dosing" data-kh-panel="dosing" hidden>
+          <div class="kh-panel-inner" id="kh-inner-dosing"></div>
         </div>
         <div role="tabpanel" id="kh-panel-premed" aria-labelledby="kh-tab-premed" data-kh-panel="premed" hidden>
           <div class="kh-panel-inner" id="kh-inner-premed"></div>
@@ -2878,19 +2882,19 @@
       document.write('<script src="config.local.js" onerror="void 0;"><\/script>');
     }
   </script>
-  <script src="js/gemini_evaluator.js?v=12.37"></script>
+  <script src="js/gemini_evaluator.js?v=12.38"></script>
   <script src="js/abbreviations_data.js"></script>
-  <script src="js/klinik_hub_data.js?v=12.37"></script>
-  <script src="js/klinik_hub.js?v=12.37"></script>
-  <script src="js/exam_simulation.js?v=12.37"></script>
-  <script src="js/calculators.js?v=12.37"></script>
-  <script src="js/storage_sync.js?v=12.37"></script>
-  <script src="js/speech_engine.js?v=12.37"></script>
-  <script src="js/curriculum_engine.js?v=12.37"></script>
+  <script src="js/klinik_hub_data.js?v=12.38"></script>
+  <script src="js/klinik_hub.js?v=12.38"></script>
+  <script src="js/exam_simulation.js?v=12.38"></script>
+  <script src="js/calculators.js?v=12.38"></script>
+  <script src="js/storage_sync.js?v=12.38"></script>
+  <script src="js/speech_engine.js?v=12.38"></script>
+  <script src="js/curriculum_engine.js?v=12.38"></script>
   <script src="js/audio_manifest.js?v=1.1"></script>
   <script src="js/podcast_manifest.js?v=1.1"></script>
   <script src="questions.js?v=9.1"></script>
-  <script src="app.js?v=12.37"></script>
+  <script src="app.js?v=12.38"></script>
 
   <!-- Service Worker Registration for Offline PWA Mode -->
   <script>
@@ -2904,7 +2908,7 @@
         }
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12.37')
+        navigator.serviceWorker.register('./sw.js?v=12.38')
           .then((reg) => {
             console.log('[PWA] Service Worker registered successfully, scope:', reg.scope);
             if (typeof reg.update === 'function') {
@@ -2919,7 +2923,7 @@
   </script>
 
   <!-- Study Engine & Master View Switcher Controller -->
-  <script src="study.js?v=12.37"></script>
+  <script src="study.js?v=12.38"></script>
   <script>
     (function() {
       const btnStudy = document.getElementById('master-btn-study');

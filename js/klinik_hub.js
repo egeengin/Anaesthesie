@@ -1,11 +1,12 @@
 /**
  * FACHARZTPRÜFUNG ANÄSTHESIOLOGIE & KLINIKALLTAG — KLINIK-HUB CONTROLLER
- * Native <dialog> modal with 5 accessible tabs:
- *   1. AI Asistan (askClinicalAssistant + Gemini Gem quick box + DSGVO warning)
- *   2. Prämed & İlaç (DGAI S1 2024 / ESAIC pause checker)
- *   3. ÄKNO & Gutachten (Sozialversicherung, GdB/Pflege/AU/EMR, Medizinrecht, 2 Gutachten)
- *   4. Cep Cümleleri (30 hospital-daily Redemittel with TTS & Copy)
- *   5. TR -> DE İlaç & Perfüzör (30 drugs/perfusors + live abbreviation search)
+ * Native <dialog> modal with 6 accessible tabs:
+ *   1. AI Asistan (askClinicalAssistant + Gemini Skill quick box + DSGVO warning)
+ *   2. Doz & Perfüzör (TBW/IBW/LBW calculator, 50 ml perfusor converter, HFrEF/Bypass card)
+ *   3. Prämed & İlaç (DGAI S1 2024 / ESAIC two-tier pause checker)
+ *   4. ÄKNO & Gutachten (Sozialversicherung, GdB/Pflege/AU/EMR, Medizinrecht, 2 Gutachten, eLogbuch)
+ *   5. Cep Cümleleri (38 hospital-daily Redemittel incl. E-posta & Kriz / Gedächtnisprotokoll)
+ *   6. TR -> DE İlaç & Perfüzör (32 drugs/perfusors + live abbreviation search)
  */
 
 (function (global) {
@@ -14,7 +15,7 @@
   const HISTORY_STORAGE_KEY = 'facharzt_melis_klinik_ai_history_v1';
   const MAX_HISTORY_ITEMS = 8;
 
-  const TAB_IDS = ['assistant', 'premed', 'sozial', 'redemittel', 'trde'];
+  const TAB_IDS = ['assistant', 'dosing', 'premed', 'sozial', 'redemittel', 'trde'];
   const AI_MODES = [
     { id: 'general', labelDE: 'Allgemein', labelTR: 'Genel', icon: '🩺' },
     { id: 'premed', labelDE: 'Prämed / Pause', labelTR: 'Prämed / İlaç', icon: '💊' },
@@ -26,29 +27,29 @@
 
   const AI_STARTER_PROMPTS = [
     {
-      mode: 'premed',
-      label: 'Apixaban + SPA?',
-      text: '74j, ASA III, Apixaban 2x5 mg wegen VHF, elektive Knie-TEP. Wann darf ich sicher eine Spinalanästhesie machen?'
+      mode: 'drug',
+      label: '140 kg obez dozlar',
+      text: '140 kg, 170 cm erkek hasta. Propofol, Thiopental, Rocuronium, Succinylcholin, Sufentanil ve Sugammadex için TBW/IBW/LBW bazlı net doz tablosu ver.'
     },
     {
-      mode: 'premed',
-      label: 'Ozempic 10h açlık',
-      text: 'Hasta Ozempic kullanıyor, son dozu 3 gün önce yapmış, 10 saat aç. Elektif kolesistektomi için yaklaşımım ne olmalı ve cerraha nasıl söyleyeyim?'
+      mode: 'general',
+      label: 'HFrEF + bypass kısa OP',
+      text: 'Kalp yetmezliği (HFrEF) olan, kapakları normal, bypass öykülü hastada kısa cerrahi için genel anestezi indüksiyon ve idame ilaç/doz önerisi ver.'
     },
     {
       mode: 'comm',
-      label: 'Cerrahı durdurma / OLV',
-      text: 'Tek akciğer ventilasyonunda SpO2 %87’ye düştü. Cerraha nazik ama net şekilde nasıl durmasını söylerim?'
+      label: 'Chefarzt 30 sn açılış',
+      text: 'Yarın Chefarzt ile eLogbuch onayı ve Mayıs sınavı için görüşmem var. Odaya girince söylenecek 30 saniyelik kısa, özgüvenli Almanca açılış metni hazırla.'
     },
     {
-      mode: 'drug',
-      label: 'TR→DE: Efedrin vs Akrinor',
-      text: 'Türkiye’de sık kullandığımız Efedrin ve Ketamin yerine Almanya’da Akrinor ve Esketamin kullanırken dozda neye dikkat etmeliyim?'
+      mode: 'comm',
+      label: 'Urlaub / nöbet maili',
+      text: 'Oberärztin’e en fazla 5 satırlık kısa Almanca mail yaz: [TT.MM.–TT.MM.] arası Urlaub isteğim onaylandı mı, nöbet listesi planı için soruyorum.'
     },
     {
-      mode: 'social',
-      label: 'AU vs EMR farkı',
-      text: 'ÄKNO sözlü sınavında AU, Berufsunfähigkeit ve Erwerbsminderung farkını 30 saniyede nasıl anlatırım?'
+      mode: 'docs',
+      label: 'Gedächtnisprotokoll',
+      text: 'Bugün ameliyathanede yaşanan gergin bir olayı objektif Almanca Gedächtnisprotokoll şablonuna (Tarih/Saat, Yer, Katılanlar, Akış, Alıntı) dökmem için taslak oluştur.'
     }
   ];
 
@@ -96,8 +97,59 @@
       AEKNO_SOZIALMEDIZIN_DATA: { sozialversicherung: [], leistungsfaehigkeit: [], medizinrecht: [], gutachten: { structure: [], templates: [], phrases: [], defenseQuestions: [] } },
       KLINIK_REDEMITTEL: [],
       TR_DE_DRUGS_AND_PERFUSORS: [],
+      OBESE_DOSING_DRUGS: [],
+      PERFUSOR_CONVERTER_PRESETS: [],
+      CARDIAC_HIGH_RISK_RECIPES: [],
       MELIS_GEM_CONFIG: { name: 'Dr. Melis Gem', description: '', gemUrl: '', instructions: '' }
     };
+  }
+
+  function round1(val) {
+    return Math.round((Number(val) || 0) * 10) / 10;
+  }
+
+  function round2(val) {
+    return Math.round((Number(val) || 0) * 100) / 100;
+  }
+
+  function calculateWeights(weightKg, heightCm, sex = 'm') {
+    const w = Number(weightKg);
+    const h = Number(heightCm);
+    if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(h) || h <= 0) {
+      return { tbw: 0, ibw: 0, lbw: 0, bmi: 0 };
+    }
+    const heightM = h / 100;
+    const bmi = w / (heightM * heightM);
+    const inches = h / 2.54;
+    const isFemale = sex === 'f' || sex === 'female' || sex === 'w';
+    const rawIbw = (isFemale ? 45.5 : 50) + 2.3 * (inches - 60);
+    const ibw = Math.max(30, rawIbw);
+    const rawLbw = isFemale
+      ? (9270 * w) / (8780 + 244 * bmi)
+      : (9270 * w) / (6680 + 216 * bmi);
+    const lbw = Math.min(w, Math.max(25, rawLbw));
+    return {
+      tbw: round1(w),
+      ibw: round1(ibw),
+      lbw: round1(lbw),
+      bmi: round1(bmi)
+    };
+  }
+
+  function convertPerfusorRate(preset, value, direction = 'ml_to_dose', weightKg = 70) {
+    const v = Number(value);
+    const w = Number(weightKg);
+    if (!preset || !Number.isFinite(v) || v < 0 || !Number.isFinite(w) || w <= 0) {
+      return 0;
+    }
+    const conc = Number(preset.conc) || 0;
+    if (conc <= 0) return 0;
+    const factor = preset.perMinute ? (w * 60) : w;
+    if (direction === 'dose_to_ml') {
+      return round2((v * factor) / conc);
+    }
+    const dose = (v * conc) / factor;
+    return Math.round(dose * 1000) / 1000;
   }
 
   function getAbbrevData() {
@@ -310,6 +362,7 @@
 
         <div class="kh-tablist" role="tablist" aria-label="Klinik-Hub Bölümleri">
           <button type="button" role="tab" id="kh-tab-assistant" data-kh-tab="assistant" aria-selected="true" tabindex="0">🩺 AI Asistan</button>
+          <button type="button" role="tab" id="kh-tab-dosing" data-kh-tab="dosing" aria-selected="false" tabindex="-1">⚖️ Doz &amp; Perfüzör</button>
           <button type="button" role="tab" id="kh-tab-premed" data-kh-tab="premed" aria-selected="false" tabindex="-1">💊 Prämed &amp; İlaç</button>
           <button type="button" role="tab" id="kh-tab-sozial" data-kh-tab="sozial" aria-selected="false" tabindex="-1">⚖️ ÄKNO &amp; Gutachten</button>
           <button type="button" role="tab" id="kh-tab-redemittel" data-kh-tab="redemittel" aria-selected="false" tabindex="-1">🗣️ Cep Cümleleri</button>
@@ -319,6 +372,9 @@
         <div class="kh-panels">
           <div role="tabpanel" id="kh-panel-assistant" aria-labelledby="kh-tab-assistant" data-kh-panel="assistant">
             <div class="kh-panel-inner" id="kh-inner-assistant"></div>
+          </div>
+          <div role="tabpanel" id="kh-panel-dosing" aria-labelledby="kh-tab-dosing" data-kh-panel="dosing" hidden>
+            <div class="kh-panel-inner" id="kh-inner-dosing"></div>
           </div>
           <div role="tabpanel" id="kh-panel-premed" aria-labelledby="kh-tab-premed" data-kh-panel="premed" hidden>
             <div class="kh-panel-inner" id="kh-inner-premed"></div>
@@ -475,9 +531,9 @@
       <div id="kh-ai-history"></div>
 
       <details class="kh-gem-box">
-        <summary>💎 Gemini Becerisi (Gem) — Telefon &amp; Bilgisayar İçin Özel Asistan</summary>
+        <summary>💎 Gemini Becerisi (Skill / Gem) — Telefon &amp; Bilgisayar İçin Özel Asistan</summary>
         <div class="kh-gem-body">
-          <p class="kh-muted-text">Her seferinde bağlam yazmamak için hazır sistem talimatını Gemini’de özel bir <strong>Beceri (Skill)</strong> olarak kullanabilirsiniz (Knowledge dosyası olarak <code>${escapeHtml(gem.knowledgeFile || 'FACHARZT_KOMPLETT_NOTEBOOKLM.md')}</code> önerilir).</p>
+          <p class="kh-muted-text"><strong>Not:</strong> Google Drive’a haricen yüklenen beceri dosyaları Gemini arayüzünde otomatik görünmeyebilir. Aşağıdan <strong>Beceri Talimatını Kopyala</strong> butonuna basıp <code>gemini.google.com/customize/skills</code> sayfasında yeni beceri olarak yapıştırın (Bilgi dosyası olarak <code>${escapeHtml(gem.knowledgeFile || 'FACHARZT_KOMPLETT_NOTEBOOKLM.md')}</code> eklemeniz önerilir).</p>
           <div class="kh-inline-actions" style="margin-bottom: 8px; flex-wrap: wrap;">
             <a class="kh-primary-btn kh-link-btn-solid" href="${escapeHtml(hasGemUrl ? gem.gemUrl : 'https://gemini.google.com/customize/skills')}" target="_blank" rel="noopener noreferrer">
               ${hasGemUrl ? '💎 Gemini Becerisini Aç' : '🌐 Gemini Beceriler Sayfasını Aç'}
@@ -495,6 +551,184 @@
       if (resEl) resEl.innerHTML = renderAiResponseCard(history[0]);
     }
     renderHistoryList();
+  }
+
+  function renderDosingPanel() {
+    const root = document.getElementById('kh-inner-dosing');
+    if (!root) return;
+    const presets = getHubData().PERFUSOR_CONVERTER_PRESETS || [];
+    const recipes = getHubData().CARDIAC_HIGH_RISK_RECIPES || [];
+
+    root.innerHTML = `
+      <div class="kh-dsgvo-banner" role="note">
+        <strong>⚠️ Klinik Kontrol:</strong> Tüm doz ve perfüzör hesapları eğitim/hızlı kontrol amaçlıdır; hastane içi <strong>SOP</strong> ve güncel <strong>Fachinformation</strong> ile teyit edin.
+      </div>
+
+      <section class="kh-card kh-calc-box">
+        <div class="kh-card-top">
+          <div>
+            <h3 class="kh-card-title">⚖️ Obez &amp; Özellikli Hasta Doz Hesaplayıcı (TBW / IBW / LBW)</h3>
+            <div class="kh-card-sub turkish-subtext">Boy, kilo ve cinsiyet girin — Devine (IBW) &amp; Janmahasatian (LBW) anında hesaplanır</div>
+          </div>
+        </div>
+        <div class="kh-calc-grid">
+          <label class="kh-field">
+            <span>Kilo (kg)</span>
+            <input type="number" id="kh-dose-weight" class="kh-num-input" value="140" min="30" max="300" step="1">
+          </label>
+          <label class="kh-field">
+            <span>Boy (cm)</span>
+            <input type="number" id="kh-dose-height" class="kh-num-input" value="170" min="120" max="230" step="1">
+          </label>
+          <label class="kh-field">
+            <span>Cinsiyet</span>
+            <select id="kh-dose-sex" class="kh-num-input">
+              <option value="m" selected>Erkek (M)</option>
+              <option value="f">Kadın (W)</option>
+            </select>
+          </label>
+        </div>
+        <div class="kh-metric-row" id="kh-dose-metrics"></div>
+        <div class="kh-dosing-table-wrap">
+          <table class="kh-dosing-table">
+            <thead>
+              <tr>
+                <th>İlaç</th>
+                <th>Baz</th>
+                <th>Doz Aralığı</th>
+                <th>Hesaplanan Doz</th>
+              </tr>
+            </thead>
+            <tbody id="kh-dose-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="kh-card kh-calc-box">
+        <div class="kh-card-top">
+          <div>
+            <h3 class="kh-card-title">💉 50 ml Perfüzör Dönüştürücü (ml/h ↔ Doz)</h3>
+            <div class="kh-card-sub turkish-subtext">Almanya standart şırınga konsantrasyonları (kilo alanını yukarıdan alır veya buradan düzenlenir)</div>
+          </div>
+        </div>
+        <div class="kh-calc-grid kh-calc-grid-perf">
+          <label class="kh-field kh-field-wide">
+            <span>Perfüzör (50 ml / 40 ml)</span>
+            <select id="kh-perf-preset" class="kh-num-input">
+              ${presets.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="kh-field">
+            <span>Hız (ml/h)</span>
+            <input type="number" id="kh-perf-ml" class="kh-num-input" value="4.2" min="0" max="200" step="0.1">
+          </label>
+          <label class="kh-field">
+            <span id="kh-perf-dose-label">Doz (µg/kg/min)</span>
+            <input type="number" id="kh-perf-dose" class="kh-num-input" value="0.1" min="0" max="100" step="0.01">
+          </label>
+          <label class="kh-field">
+            <span>Ağırlık (kg)</span>
+            <input type="number" id="kh-perf-weight" class="kh-num-input" value="70" min="20" max="250" step="1">
+          </label>
+        </div>
+        <div id="kh-perf-summary" class="kh-tip-inline"></div>
+      </section>
+
+      ${recipes.map(r => `
+        <article class="kh-card kh-card-highlight">
+          <div class="kh-card-top">
+            <div>
+              <h3 class="kh-card-title">🫀 ${escapeHtml(r.titleDE)}</h3>
+              <div class="kh-card-sub turkish-subtext">${escapeHtml(r.titleTR)}</div>
+            </div>
+            <span class="kh-badge kh-badge-warn">Kardiyak Risk</span>
+          </div>
+          <div class="kh-info-cell">
+            <span class="kh-cell-label">🎯 Hemodinamik Hedefler</span>
+            <div>${escapeHtml(r.goalsDE)}</div>
+            <div class="turkish-subtext kh-tr-line">${escapeHtml(r.goalsTR)}</div>
+          </div>
+          <div class="kh-body-sm" style="margin-top:8px;">${formatSafeInline(r.regimenDE)}</div>
+          <div class="turkish-subtext kh-tr-line">${formatSafeInline(r.regimenTR)}</div>
+        </article>
+      `).join('')}
+    `;
+
+    updateDosingWeightsUI();
+    updatePerfusorUI('ml_to_dose');
+  }
+
+  function formatDoseNum(val) {
+    if (val >= 100) return String(Math.round(val));
+    if (val >= 10) return String(Math.round(val * 10) / 10);
+    return String(Math.round(val * 100) / 100);
+  }
+
+  function updateDosingWeightsUI() {
+    const metricsEl = document.getElementById('kh-dose-metrics');
+    const tbodyEl = document.getElementById('kh-dose-tbody');
+    if (!metricsEl || !tbodyEl) return;
+    const w = Number(document.getElementById('kh-dose-weight')?.value) || 0;
+    const h = Number(document.getElementById('kh-dose-height')?.value) || 0;
+    const sex = document.getElementById('kh-dose-sex')?.value || 'm';
+    const res = calculateWeights(w, h, sex);
+
+    metricsEl.innerHTML = `
+      <div class="kh-metric-chip"><span>TBW</span><strong>${res.tbw} kg</strong></div>
+      <div class="kh-metric-chip"><span>IBW</span><strong>${res.ibw} kg</strong></div>
+      <div class="kh-metric-chip kh-metric-accent"><span>LBW</span><strong>${res.lbw} kg</strong></div>
+      <div class="kh-metric-chip"><span>VKİ / BMI</span><strong>${res.bmi} kg/m²</strong></div>
+    `;
+
+    const drugs = getHubData().OBESE_DOSING_DRUGS || [];
+    tbodyEl.innerHTML = drugs.map(d => {
+      const basisWeight = d.basis === 'TBW' ? res.tbw : (d.basis === 'IBW' ? res.ibw : res.lbw);
+      const lowVal = formatDoseNum(d.low * basisWeight);
+      const highVal = formatDoseNum(d.high * basisWeight);
+      const calcText = d.low === d.high ? `${lowVal} ${d.unit}` : `${lowVal}–${highVal} ${d.unit}`;
+      const perKgText = d.low === d.high ? `${d.low} ${d.unit}/kg` : `${d.low}–${d.high} ${d.unit}/kg`;
+      return `
+        <tr>
+          <td>
+            <strong>${escapeHtml(d.nameDE)}</strong>
+            <div class="kh-table-note turkish-subtext">${escapeHtml(d.maxNoteTR)}</div>
+          </td>
+          <td><span class="kh-badge ${d.basis === 'LBW' ? 'kh-badge-accent' : (d.basis === 'TBW' ? 'kh-badge-warn' : '')}">${escapeHtml(d.basis)}</span></td>
+          <td>${escapeHtml(perKgText)}</td>
+          <td><strong>${escapeHtml(calcText)}</strong></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function updatePerfusorUI(direction = 'ml_to_dose') {
+    const presetSel = document.getElementById('kh-perf-preset');
+    const mlInput = document.getElementById('kh-perf-ml');
+    const doseInput = document.getElementById('kh-perf-dose');
+    const wtInput = document.getElementById('kh-perf-weight');
+    const doseLabel = document.getElementById('kh-perf-dose-label');
+    const summaryEl = document.getElementById('kh-perf-summary');
+    if (!presetSel || !mlInput || !doseInput || !wtInput) return;
+
+    const presets = getHubData().PERFUSOR_CONVERTER_PRESETS || [];
+    const preset = presets.find(p => p.id === presetSel.value) || presets[0];
+    if (!preset) return;
+    if (doseLabel) doseLabel.textContent = `Doz (${preset.doseUnit})`;
+
+    const wt = Number(wtInput.value) || 70;
+    if (direction === 'dose_to_ml') {
+      const dose = Number(doseInput.value);
+      const ml = convertPerfusorRate(preset, Number.isFinite(dose) ? dose : 0, 'dose_to_ml', wt);
+      mlInput.value = String(ml);
+    } else {
+      const ml = Number(mlInput.value);
+      const dose = convertPerfusorRate(preset, Number.isFinite(ml) ? ml : 0, 'ml_to_dose', wt);
+      doseInput.value = String(dose);
+    }
+
+    if (summaryEl) {
+      summaryEl.innerHTML = `<strong>⚡ Sonuç:</strong> ${escapeHtml(mlInput.value)} ml/h = <strong>${escapeHtml(doseInput.value)} ${escapeHtml(preset.doseUnit)}</strong> (${wt} kg) · Tipik aralık: <strong>${escapeHtml(preset.typicalRange)}</strong>`;
+    }
   }
 
   function renderPremedPanel() {
@@ -555,22 +789,27 @@
             <div>${escapeHtml(item.neuraxialBeforeDE)}</div>
             <div class="turkish-subtext kh-tr-line">${escapeHtml(item.neuraxialBeforeTR)}</div>
           </div>
-          <div class="kh-info-cell">
-            <span class="kh-cell-label">🔓 Ponksiyon / Kateter Sonrası</span>
-            <div>${escapeHtml(item.neuraxialAfterDE)}</div>
-            <div class="turkish-subtext kh-tr-line">${escapeHtml(item.neuraxialAfterTR)}</div>
-          </div>
-          <div class="kh-info-cell">
-            <span class="kh-cell-label">🚨 Acil / Antidot</span>
-            <div>${escapeHtml(item.emergencyDE)}</div>
-            <div class="turkish-subtext kh-tr-line">${escapeHtml(item.emergencyTR)}</div>
-          </div>
         </div>
-        ${item.koNoteDE ? `
-        <div class="kh-ko-inline">
-          <strong>⚠️</strong> ${escapeHtml(item.koNoteDE)}
-          <div class="turkish-subtext kh-tr-line">${escapeHtml(item.koNoteTR)}</div>
-        </div>` : ''}
+        <details class="kh-details-more">
+          <summary>🔍 Detay: Kateter Sonrası, Antidot &amp; K.O. Notu</summary>
+          <div class="kh-info-grid kh-details-grid">
+            <div class="kh-info-cell">
+              <span class="kh-cell-label">🔓 Ponksiyon / Kateter Sonrası</span>
+              <div>${escapeHtml(item.neuraxialAfterDE)}</div>
+              <div class="turkish-subtext kh-tr-line">${escapeHtml(item.neuraxialAfterTR)}</div>
+            </div>
+            <div class="kh-info-cell">
+              <span class="kh-cell-label">🚨 Acil / Antidot</span>
+              <div>${escapeHtml(item.emergencyDE)}</div>
+              <div class="turkish-subtext kh-tr-line">${escapeHtml(item.emergencyTR)}</div>
+            </div>
+          </div>
+          ${item.koNoteDE ? `
+          <div class="kh-ko-inline" style="margin-top:8px;">
+            <strong>⚠️</strong> ${escapeHtml(item.koNoteDE)}
+            <div class="turkish-subtext kh-tr-line">${escapeHtml(item.koNoteTR)}</div>
+          </div>` : ''}
+        </details>
         <div class="kh-card-foot">${escapeHtml(item.guideline)}</div>
       </article>
     `).join('');
@@ -580,6 +819,7 @@
     const root = document.getElementById('kh-inner-sozial');
     if (!root) return;
     const sections = [
+      { id: 'elogbuch', label: '📋 eLogbuch & Takvim' },
       { id: 'sozialversicherung', label: '🏛️ Sozialversicherung' },
       { id: 'leistungsfaehigkeit', label: '📊 AU / EMR / GdB / Pflege' },
       { id: 'medizinrecht', label: '⚖️ Medizinrecht & BtM' },
@@ -691,6 +931,7 @@
     if (!root) return;
     const cats = [
       { id: 'all', label: 'Tümü' },
+      { id: 'email_crisis', label: 'E-posta & Kriz' },
       { id: 'premed', label: 'Prämedikation' },
       { id: 'handover', label: 'SBAR / Devir' },
       { id: 'negotiation', label: 'Cerrah Müzakere' },
@@ -914,6 +1155,7 @@
     });
 
     if (valid === 'assistant' && !document.getElementById('kh-ai-form')) renderAssistantPanel();
+    if (valid === 'dosing' && !document.getElementById('kh-dose-weight')) renderDosingPanel();
     if (valid === 'premed' && !document.getElementById('kh-premed-search')) renderPremedPanel();
     if (valid === 'sozial' && !document.getElementById('kh-sozial-nav')) renderSozialPanel();
     if (valid === 'redemittel' && !document.getElementById('kh-rm-search')) renderRedemittelPanel();
@@ -931,6 +1173,7 @@
     }
     setTimeout(() => {
       if (tabId === 'assistant') document.getElementById('kh-ai-input')?.focus();
+      else if (tabId === 'dosing') document.getElementById('kh-dose-weight')?.focus();
       else if (tabId === 'premed') document.getElementById('kh-premed-search')?.focus();
       else if (tabId === 'redemittel') document.getElementById('kh-rm-search')?.focus();
       else if (tabId === 'trde') document.getElementById('kh-trde-search')?.focus();
@@ -1095,6 +1338,20 @@
       } else if (e.target.id === 'kh-trde-search') {
         const kind = dialog.querySelector('[data-kh-trde-kind].active')?.getAttribute('data-kh-trde-kind') || 'all';
         updateTrDeList(e.target.value, kind);
+      } else if (e.target.id === 'kh-dose-weight' || e.target.id === 'kh-dose-height' || e.target.id === 'kh-dose-sex') {
+        updateDosingWeightsUI();
+      } else if (e.target.id === 'kh-perf-ml' || e.target.id === 'kh-perf-weight') {
+        updatePerfusorUI('ml_to_dose');
+      } else if (e.target.id === 'kh-perf-dose') {
+        updatePerfusorUI('dose_to_ml');
+      }
+    });
+
+    dialog.addEventListener('change', (e) => {
+      if (e.target.id === 'kh-dose-sex') {
+        updateDosingWeightsUI();
+      } else if (e.target.id === 'kh-perf-preset') {
+        updatePerfusorUI('ml_to_dose');
       }
     });
 
@@ -1163,6 +1420,8 @@
     AI_MODES,
     escapeHtml,
     formatSafeInline,
+    calculateWeights,
+    convertPerfusorRate,
     filterPremedMedications,
     filterRedemittel,
     filterTrDeItems,

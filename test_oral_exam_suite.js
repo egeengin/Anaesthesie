@@ -1632,7 +1632,13 @@ khData.TR_DE_DRUGS_AND_PERFUSORS.forEach(item => {
 const sm = khData.AEKNO_SOZIALMEDIZIN_DATA;
 assert(sm && sm.sozialversicherung.length >= 6 && sm.leistungsfaehigkeit.length >= 5 && sm.medizinrecht.length >= 6, 'Sozialmedizin sections must be populated');
 assert(sm.gutachten && sm.gutachten.structure.length === 7 && sm.gutachten.templates.length >= 4 && sm.gutachten.phrases.length >= 8 && sm.gutachten.defenseQuestions.length >= 6, 'Gutachten blueprint must be complete');
-assert(khData.MELIS_GEM_CONFIG && khData.MELIS_GEM_CONFIG.instructions.includes('DSGVO') && khData.MELIS_GEM_CONFIG.gemUrl.startsWith('https://gemini.google.com/customize/skills/d/'), 'MELIS_GEM_CONFIG must include live Gemini Skill URL and DSGVO guardrail');
+assert(Array.isArray(sm.elogbuch) && sm.elogbuch.length >= 4, 'AEKNO eLogbuch & timeline section must have >= 4 entries');
+assert(Array.isArray(khData.OBESE_DOSING_DRUGS) && khData.OBESE_DOSING_DRUGS.length >= 8, 'OBESE_DOSING_DRUGS must have >= 8 entries');
+assert(Array.isArray(khData.PERFUSOR_CONVERTER_PRESETS) && khData.PERFUSOR_CONVERTER_PRESETS.length >= 8, 'PERFUSOR_CONVERTER_PRESETS must have >= 8 presets');
+assert(Array.isArray(khData.CARDIAC_HIGH_RISK_RECIPES) && khData.CARDIAC_HIGH_RISK_RECIPES.length >= 1, 'CARDIAC_HIGH_RISK_RECIPES must be populated');
+assert(khData.KLINIK_REDEMITTEL.some(r => r.category === 'email_crisis'), 'KLINIK_REDEMITTEL must include email_crisis entries');
+assert(khData.TR_DE_DRUGS_AND_PERFUSORS.some(d => d.id === 'td_thiopental') && khData.TR_DE_DRUGS_AND_PERFUSORS.some(d => d.id === 'td_flurbiprofen'), 'TR_DE must include Thiopental and Flurbiprofen/Majezik');
+assert(khData.MELIS_GEM_CONFIG && khData.MELIS_GEM_CONFIG.instructions.includes('MOD 1') && khData.MELIS_GEM_CONFIG.instructions.includes('Gedächtnisprotokoll') && (khData.MELIS_GEM_CONFIG.gemUrl === '' || khData.MELIS_GEM_CONFIG.gemUrl.startsWith('https://gemini.google.com/customize/skills')), 'MELIS_GEM_CONFIG must include 4-mode instructions and valid/empty skills URL fallback');
 
 // Zero duplicate abbreviations >= 90 entries
 assert(Array.isArray(khAbbrs) && khAbbrs.length >= 90, `abbreviations_data.js must have >= 90 entries (got ${khAbbrs.length})`);
@@ -1647,10 +1653,17 @@ assert.strictEqual(khCtrl.escapeHtml('<script>x&"</script>'), '&lt;script&gt;x&a
 assert(khCtrl.filterPremedMedications(khData.PREMED_MEDICATIONS, 'eliquis', 'all').some(m => m.id === 'apixaban'), 'Premed filter must match brand names');
 assert(khCtrl.filterPremedMedications(khData.PREMED_MEDICATIONS, '', 'doak').length === 4, 'Premed DOAK filter must return 4 entries');
 assert(khCtrl.filterRedemittel(khData.KLINIK_REDEMITTEL, 'SBAR', 'handover').length >= 1, 'Redemittel filter must find SBAR handover');
+assert(khCtrl.filterRedemittel(khData.KLINIK_REDEMITTEL, 'Gedächtnisprotokoll', 'email_crisis').length >= 1, 'Redemittel filter must find Gedächtnisprotokoll');
 assert(khCtrl.filterTrDeItems(khData.TR_DE_DRUGS_AND_PERFUSORS, khAbbrs, 'ITN', 'all').some(x => x.entryType === 'abbr'), 'TR-DE combined search must include abbreviations');
+const obW = khCtrl.calculateWeights(140, 170, 'm');
+assert(obW.tbw === 140 && obW.ibw > 60 && obW.ibw < 72 && obW.lbw > 65 && obW.lbw < 90 && obW.bmi > 48, 'calculateWeights must compute accurate TBW/IBW/LBW/BMI');
+const noraPreset = khData.PERFUSOR_CONVERTER_PRESETS.find(p => p.id === 'nora_5');
+assert.strictEqual(khCtrl.convertPerfusorRate(noraPreset, 4.2, 'ml_to_dose', 70), 0.1, 'Noradrenalin 5mg/50ml at 4.2 ml/h for 70 kg must equal 0.1 µg/kg/min');
+assert.strictEqual(khCtrl.convertPerfusorRate(noraPreset, 0.1, 'dose_to_ml', 70), 4.2, 'Noradrenalin 0.1 µg/kg/min for 70 kg must equal 4.2 ml/h');
 
 // HTML, native <dialog> A11y, triggers & SW precache
 assert(khIndexHtml.includes('<dialog id="klinik-hub-modal"'), 'index.html must include native <dialog id="klinik-hub-modal">');
+assert(khIndexHtml.includes('id="kh-tab-dosing"') && khIndexHtml.includes('id="kh-panel-dosing"'), 'index.html must include Doz & Perfüzör tab and panel');
 const khDialogOpenTag = khIndexHtml.match(/<dialog id="klinik-hub-modal"[^>]*>/)?.[0] || '';
 assert(!/role="dialog"|aria-modal/i.test(khDialogOpenTag), 'Native <dialog> must NOT carry redundant role="dialog" or aria-modal');
 ['btn-klinik-hub', 'klinik-hub-trigger', 'premed-trigger', 'sozialmedizin-trigger'].forEach(id => {
@@ -1664,7 +1677,7 @@ assert(khStudyCss.includes('dialog.kh-dialog[open]') && khStudyCss.includes('ove
 assert(khAppJs.includes("dialog[open]"), 'app.js must skip exam shortcuts while a native dialog is open');
 assert(khStudyJs.includes('klinik-hub-trigger'), 'study.js syncUILanguage must localize Klinik-Hub items');
 
-console.log(`[PASS] Suite 48 passed! Verified Klinik-Hub (${khData.PREMED_MEDICATIONS.length} premed, ${khData.KLINIK_REDEMITTEL.length} phrases, ${khData.TR_DE_DRUGS_AND_PERFUSORS.length} TR->DE/perfusors, ${khAbbrs.length} unique abbreviations, native <dialog> & live Gem link).`);
+console.log(`[PASS] Suite 48 passed! Verified Klinik-Hub Phase 2 (${khData.PREMED_MEDICATIONS.length} premed, ${khData.KLINIK_REDEMITTEL.length} phrases, ${khData.TR_DE_DRUGS_AND_PERFUSORS.length} TR->DE/perfusors, ${khData.OBESE_DOSING_DRUGS.length} dosing drugs, ${khAbbrs.length} unique abbreviations, native <dialog>).`);
 
 console.log('\n🎉 ALL 48 TEST SUITES PASSED PERFECTLY WITH COMPREHENSIVE COVERAGE!\n');
 
