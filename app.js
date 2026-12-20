@@ -4284,6 +4284,11 @@ Tedavi:
       return;
     }
 
+    // Let native <dialog> handle Escape & block underlying exam shortcuts while open
+    if (document.querySelector('dialog[open]')) {
+      return;
+    }
+
     // Escape: Close any open modal backdrop first, or stop medical speech
     const activeModal = document.querySelector('.modal-backdrop.active');
     if (e.key === 'Escape') {

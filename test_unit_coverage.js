@@ -490,5 +490,70 @@ global.navigator = {
   });
   console.log('[PASS] Unit 9: js/exam_simulation.js, js/curriculum_engine.js & audio manifests');
 
+  // 10. Klinik-Hub Data, Controller & GeminiAIEvaluator.askClinicalAssistant
+  const khDataUnit = require('./js/klinik_hub_data.js');
+  const khCtrlUnit = require('./js/klinik_hub.js');
+  assert(khDataUnit.PREMED_MEDICATIONS.length >= 34);
+  assert(khDataUnit.KLINIK_REDEMITTEL.length >= 30);
+  assert(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS.length >= 30);
+  assert.strictEqual(khCtrlUnit.formatSafeInline('**Achtung**\n<ok>'), '<strong>Achtung</strong><br>&lt;ok&gt;');
+  assert.strictEqual(khCtrlUnit.filterPremedMedications(khDataUnit.PREMED_MEDICATIONS, 'ozempic').length, 1);
+  assert.strictEqual(khCtrlUnit.filterRedemittel(khDataUnit.KLINIK_REDEMITTEL, 'schweigepflicht').length, 1);
+  assert(khCtrlUnit.filterTrDeItems(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS, abbrList, 'akrinor', 'drug').length === 1);
+  assert(khCtrlUnit.filterTrDeItems(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS, abbrList, 'zvk', 'perfusor').length >= 1);
+  assert(khCtrlUnit.filterTrDeItems(khDataUnit.TR_DE_DRUGS_AND_PERFUSORS, abbrList, 'gdb', 'abbr').length === 1);
+  assert(khCtrlUnit.buildDialogInnerMarkup().includes('role="tablist"'));
+
+  const seenUrls = [];
+  let aiCallCount = 0;
+  global.fetch = async (url, opts) => {
+    seenUrls.push({ url, body: opts && opts.body });
+    aiCallCount++;
+    if (aiCallCount === 1) {
+      return { ok: false, status: 503, text: async () => 'overloaded' };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        candidates: [{
+          content: {
+            parts: [{
+              text: JSON.stringify({
+                quickDecisionDE: '48–72 h pausieren.',
+                quickDecisionTR: '48–72 saat kes.',
+                germanPhrase: 'Wir verschieben die SPA.',
+                germanPhraseContext: 'Prämedikation',
+                guidelineRationaleDE: 'DGAI S1 (2024).',
+                guidelineRationaleTR: 'DGAI S1 kılavuzu.',
+                koWarningDE: 'Kein Bridging mit NMH.',
+                koWarningTR: 'NMH köprüleme yapılmaz.',
+                references: ['DGAI S1 (2024)']
+              })
+            }]
+          }
+        }]
+      })
+    };
+  };
+  const origWarn = console.warn;
+  console.warn = () => {};
+  let clinicRes;
+  try {
+    clinicRes = await gemini.askClinicalAssistant({
+      question: 'Apixaban 2x5 mg vor Knie-TEP SPA?',
+      mode: 'premed',
+      history: [{ question: 'Vorfarge', quickDecisionDE: 'Kontext' }]
+    });
+  } finally {
+    console.warn = origWarn;
+    global.fetch = origFetch;
+  }
+  assert.strictEqual(aiCallCount, 2, 'askClinicalAssistant must fallback to fallbackModel on 503');
+  assert(seenUrls[0].url.includes('gemini-3.6-flash') && seenUrls[1].url.includes('gemini-flash-lite-latest'));
+  assert(seenUrls[0].body.includes('AKTIVER MODUS: premed') && seenUrls[0].body.includes('DSGVO'));
+  assert.strictEqual(clinicRes.quickDecisionDE, '48–72 h pausieren.');
+  assert.strictEqual(clinicRes.references[0], 'DGAI S1 (2024)');
+  console.log('[PASS] Unit 10: js/klinik_hub_data.js, js/klinik_hub.js & askClinicalAssistant');
+
   console.log('\n🎉 ALL HIGH-COVERAGE UNIT SUITES PASSED!\n');
 })();

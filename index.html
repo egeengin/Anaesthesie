@@ -21,8 +21,8 @@
   <meta name="theme-color" content="#8D6346">
   
   <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=12.36">
-  <link rel="stylesheet" href="study.css?v=12.36">
+  <link rel="stylesheet" href="styles.css?v=12.37">
+  <link rel="stylesheet" href="study.css?v=12.37">
 </head>
 <body>
 
@@ -107,6 +107,9 @@
           <button id="btn-global-german-toggle" class="pill-btn pill-btn-german" type="button" title="Dil Modu: Sadece Almanca (🇩🇪) / Almanca + Türkçe (🇩🇪 · 🇹🇷)">
             <span class="pill-btn-flag">🇩🇪 · 🇹🇷</span>
           </button>
+          <button id="btn-klinik-hub" class="pill-btn pill-btn-klinik" type="button" title="🩺 Klinik-Hub: AI Asistan, Prämed, ÄKNO &amp; Gutachten, Cep Cümleleri, TR→DE İlaç">
+            <span>🩺</span> <span class="pill-btn-text">Klinik</span>
+          </button>
           <button id="btn-podcast-hub" class="pill-btn pill-btn-podcast" type="button" title="🎧 20-Minuten Audio-Podcasts (Unterwegs Lernen)">
             <span>🎧</span> <span class="pill-btn-text">Podcast</span>
           </button>
@@ -117,6 +120,28 @@
             </button>
             <div id="nav-tools-dropdown" class="nav-tools-dropdown-menu" role="menu">
               <div class="dropdown-header">Klinik Araçlar &amp; Sınav</div>
+              <button id="klinik-hub-trigger" class="dropdown-item" type="button" role="menuitem" title="Hastane İçi AI Asistan &amp; Hızlı Klinik Rehber">
+                <span class="item-icon">🩺</span>
+                <span class="item-content">
+                  <span class="item-title">Klinik-Hub (AI Asistan)</span>
+                  <span class="item-sub">Prämed, Doku, TR→DE, SBAR</span>
+                </span>
+              </button>
+              <button id="premed-trigger" class="dropdown-item" type="button" role="menuitem" title="Prämedikation &amp; Dauermedikation Kesim Süreleri (DGAI S1)">
+                <span class="item-icon">💊</span>
+                <span class="item-content">
+                  <span class="item-title">Prämed &amp; İlaç Kesimi</span>
+                  <span class="item-sub">DGAI S1 · DOAK · GLP-1 · SGLT2</span>
+                </span>
+              </button>
+              <button id="sozialmedizin-trigger" class="dropdown-item" type="button" role="menuitem" title="ÄKNO Sosyal Tıp, Hukuk ve 2 Gutachten Rehberi">
+                <span class="item-icon">⚖️</span>
+                <span class="item-content">
+                  <span class="item-title">ÄKNO Sosyal Tıp &amp; Gutachten</span>
+                  <span class="item-sub">SGB · GdB · Pflege · 2 Gutachten</span>
+                </span>
+              </button>
+              <div class="dropdown-divider" role="separator"></div>
               <button id="podcast-trigger" class="dropdown-item" type="button" role="menuitem" title="20-Minuten Audio-Podcasts (Unterwegs Lernen)">
                 <span class="item-icon">🎧</span>
                 <span class="item-content">
@@ -171,7 +196,7 @@
                 <span class="item-icon">🔤</span>
                 <span class="item-content">
                   <span class="item-title">Tıbbi Kısaltmalar (DE/TR)</span>
-                  <span class="item-sub">73 Tıbbi Kısaltma</span>
+                  <span class="item-sub">95 Tıbbi Kısaltma</span>
                 </span>
               </button>
               <button id="user-guide-trigger" class="dropdown-item" type="button" role="menuitem" title="Kullanım Kılavuzu ve Sınav İpuçları">
@@ -2797,6 +2822,46 @@
     </div>
   </div>
 
+  <!-- 🩺 Klinik-Hub & Hastane Asistanı (Native <dialog>) -->
+  <dialog id="klinik-hub-modal" class="kh-dialog" closedby="any" aria-labelledby="klinik-hub-title">
+    <div class="kh-shell">
+      <header class="kh-header">
+        <div class="kh-title-group">
+          <span class="kh-title-icon" aria-hidden="true">🩺</span>
+          <div>
+            <h1 id="klinik-hub-title" class="kh-title">Klinik-Hub &amp; Hastane Asistanı</h1>
+            <p class="kh-subtitle">St. Antonius-Hospital Eschweiler · DGAI / AWMF / ÄKNO NRW</p>
+          </div>
+        </div>
+        <button type="button" id="klinik-hub-close" class="kh-close-btn" aria-label="Kapat">✕</button>
+      </header>
+      <div class="kh-tablist" role="tablist" aria-label="Klinik-Hub Bölümleri">
+        <button type="button" role="tab" id="kh-tab-assistant" data-kh-tab="assistant" aria-selected="true" tabindex="0">🩺 AI Asistan</button>
+        <button type="button" role="tab" id="kh-tab-premed" data-kh-tab="premed" aria-selected="false" tabindex="-1">💊 Prämed &amp; İlaç</button>
+        <button type="button" role="tab" id="kh-tab-sozial" data-kh-tab="sozial" aria-selected="false" tabindex="-1">⚖️ ÄKNO &amp; Gutachten</button>
+        <button type="button" role="tab" id="kh-tab-redemittel" data-kh-tab="redemittel" aria-selected="false" tabindex="-1">🗣️ Cep Cümleleri</button>
+        <button type="button" role="tab" id="kh-tab-trde" data-kh-tab="trde" aria-selected="false" tabindex="-1">🇹🇷→🇩🇪 İlaç &amp; Perfüzör</button>
+      </div>
+      <div class="kh-panels">
+        <div role="tabpanel" id="kh-panel-assistant" aria-labelledby="kh-tab-assistant" data-kh-panel="assistant">
+          <div class="kh-panel-inner" id="kh-inner-assistant"></div>
+        </div>
+        <div role="tabpanel" id="kh-panel-premed" aria-labelledby="kh-tab-premed" data-kh-panel="premed" hidden>
+          <div class="kh-panel-inner" id="kh-inner-premed"></div>
+        </div>
+        <div role="tabpanel" id="kh-panel-sozial" aria-labelledby="kh-tab-sozial" data-kh-panel="sozial" hidden>
+          <div class="kh-panel-inner" id="kh-inner-sozial"></div>
+        </div>
+        <div role="tabpanel" id="kh-panel-redemittel" aria-labelledby="kh-tab-redemittel" data-kh-panel="redemittel" hidden>
+          <div class="kh-panel-inner" id="kh-inner-redemittel"></div>
+        </div>
+        <div role="tabpanel" id="kh-panel-trde" aria-labelledby="kh-tab-trde" data-kh-panel="trde" hidden>
+          <div class="kh-panel-inner" id="kh-inner-trde"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -2813,17 +2878,19 @@
       document.write('<script src="config.local.js" onerror="void 0;"><\/script>');
     }
   </script>
-  <script src="js/gemini_evaluator.js?v=12.36"></script>
+  <script src="js/gemini_evaluator.js?v=12.37"></script>
   <script src="js/abbreviations_data.js"></script>
-  <script src="js/exam_simulation.js?v=12.36"></script>
-  <script src="js/calculators.js?v=12.36"></script>
-  <script src="js/storage_sync.js?v=12.36"></script>
-  <script src="js/speech_engine.js?v=12.36"></script>
-  <script src="js/curriculum_engine.js?v=12.36"></script>
+  <script src="js/klinik_hub_data.js?v=12.37"></script>
+  <script src="js/klinik_hub.js?v=12.37"></script>
+  <script src="js/exam_simulation.js?v=12.37"></script>
+  <script src="js/calculators.js?v=12.37"></script>
+  <script src="js/storage_sync.js?v=12.37"></script>
+  <script src="js/speech_engine.js?v=12.37"></script>
+  <script src="js/curriculum_engine.js?v=12.37"></script>
   <script src="js/audio_manifest.js?v=1.1"></script>
   <script src="js/podcast_manifest.js?v=1.1"></script>
   <script src="questions.js?v=9.1"></script>
-  <script src="app.js?v=12.36"></script>
+  <script src="app.js?v=12.37"></script>
 
   <!-- Service Worker Registration for Offline PWA Mode -->
   <script>
@@ -2837,7 +2904,7 @@
         }
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12.36')
+        navigator.serviceWorker.register('./sw.js?v=12.37')
           .then((reg) => {
             console.log('[PWA] Service Worker registered successfully, scope:', reg.scope);
             if (typeof reg.update === 'function') {
@@ -2852,7 +2919,7 @@
   </script>
 
   <!-- Study Engine & Master View Switcher Controller -->
-  <script src="study.js?v=12.36"></script>
+  <script src="study.js?v=12.37"></script>
   <script>
     (function() {
       const btnStudy = document.getElementById('master-btn-study');

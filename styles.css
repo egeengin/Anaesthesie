@@ -10567,6 +10567,29 @@ body.mode-german-only .trans-interactive {
   color: #38bdf8;
 }
 
+.pill-btn-klinik {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(15, 118, 110, 0.18) 100%);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  color: #0f766e;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.pill-btn-klinik:hover {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.2) 0%, rgba(15, 118, 110, 0.28) 100%);
+  border-color: #0d9488;
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .pill-btn-klinik {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.32);
+  color: #5eead4;
+}
+
 .podcast-tabs-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

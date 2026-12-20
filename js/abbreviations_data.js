@@ -1,7 +1,7 @@
 /**
  * FACHARZTPRÜFUNG ANÄSTHESIOLOGIE & INTENSIVMEDIZIN
  * Offizielles Facharzt-Abkürzungsverzeichnis / Kısaltmalar Kılavuzu (DE/TR)
- * Enthält 73 authentische, klinisch hochrelevante Abkürzungen mit Normalwerten & Prüfungsperlen
+ * Enthält 95 authentische, klinisch hochrelevante Abkürzungen mit Normalwerten, Klinikalltag & Prüfungsperlen
  */
 
 (function (global) {
@@ -883,6 +883,270 @@
     "tr_desc": "Hemodinamik olarak anstabil yoğun bakım hastalarında diyaliz ve filtrasyonu birleştirerek yavaş ve güvenli sıvı/toksin temizliği sağlayan sürekli diyaliz yöntemi.",
     "exam_pearl": "Regionale Zitratantikoagulation (RCA) ist Goldstandard: Chelatiert Calcium im Filterkreis, systemische Re-Infusion von CaCl₂. Vorsicht vor Zitratakkumulation (Gesamt-Ca/ionisiertes Ca > 2,5)!",
     "exam_pearl_tr": "Bölgesel Sitrat Antikoagülasyonu altın standarttır. Filtrede kalsiyumu bağlar, hastaya verilmeden kalsiyum infüze edilir. Sitrat birikimi (Total Ca / İyonize Ca > 2.5) toksisite işaretidir!"
+  },
+  {
+    "abbr": "ITN",
+    "category": "airway",
+    "category_de": "Atemwegsmanagement & Beatmung",
+    "category_tr": "Havayolu Yönetimi & Ventilasyon",
+    "de_full": "Intubationsnarkose (Allgemeinanästhesie mit ETT)",
+    "tr_full": "Entübasyonlu Genel Anestezi (ITN)",
+    "de_desc": "Standardkürzel im deutschen OP-Plan und Narkoseprotokoll für eine Allgemeinanästhesie mit endotrachealer Intubation.",
+    "tr_desc": "Alman ameliyathane planında ve anestezi protokolünde endotrakeal entübasyonlu genel anestezi için standart kısaltma.",
+    "exam_pearl": "Abgrenzung im Plan: ITN (Endotrachealtubus) vs. LMA-Narkose vs. SPA/EDA vs. Regionalanästhesie.",
+    "exam_pearl_tr": "Plan ayrımı: ITN (tüp) vs. LMA vs. SPA/EDA vs. periferik rejyonal."
+  },
+  {
+    "abbr": "PDK",
+    "category": "neuro_reg",
+    "category_de": "Neuroanästhesie & Regionalanästhesie",
+    "category_tr": "Nöroanestezi & Rejyonal Anestezi",
+    "de_full": "Periduralkatheter (thorakal / lumbal)",
+    "tr_full": "Epidural / Peridural Kateter (PDK)",
+    "de_desc": "Standardverfahren zur perioperativen Schmerztherapie bei großen abdominalen, thorakalen oder geburtshilflichen Eingriffen.",
+    "tr_desc": "Büyük abdominal, torakal cerrahide ve doğum analjezisinde kullanılan epidural kateter.",
+    "exam_pearl": "DGAI S1 (2024): Für Anlage UND Katheterziehung gelten exakt dieselben Antikoagulations-Pausenzeiten!",
+    "exam_pearl_tr": "DGAI S1 (2024): Kateter takarken VE çekerken birebir aynı antikoagülan bekleme süreleri geçerlidir!"
+  },
+  {
+    "abbr": "ZVK",
+    "category": "hemodynamics",
+    "category_de": "Kardiovaskulär & Hämodynamik",
+    "category_tr": "Kardiyovasküler & Hemodinamik",
+    "de_full": "Zentraler Venenkatheter",
+    "tr_full": "Santral Venöz Kateter (SVK / ZVK)",
+    "de_desc": "Zugang in V. jugularis interna, V. subclavia oder V. femoralis für Katecholamine, KCl 7,45 %, Amiodaron, TPN und ScvO₂-Abnahme.",
+    "tr_desc": "Katekolaminler, %7,45 KCl, Amiodaron ve ScvO₂ ölçümü için santral venöz yol.",
+    "exam_pearl": "Anlage ultraschallgesteuert mit maximalen Barrieremaßnahmen (KRINKO); Lagekontrolle per EKG (P-Wellen-Überhöhung) oder Röntgen-Thorax.",
+    "exam_pearl_tr": "USG eşliğinde maksimum steril bariyerle takılır; konum kontrolü EKG (P dalga yükselmesi) veya grafiyle yapılır."
+  },
+  {
+    "abbr": "VHF",
+    "category": "hemodynamics",
+    "category_de": "Kardiovaskulär & Hämodynamik",
+    "category_tr": "Kardiyovasküler & Hemodinamik",
+    "de_full": "Vorhofflimmern",
+    "tr_full": "Atriyal Fibrilasyon (AF)",
+    "de_desc": "Häufigste anhaltende Herzrhythmusstörung im OP/ITS; Verlust des atrialen Beitrags (bis 20–30 % HZV!) und Risiko für Thromboembolien.",
+    "tr_desc": "Ameliyathane/YBÜ’de en sık süregen aritmi; atriyal katkıyı (%20–30 debi!) bozar ve tromboemboli riski taşır.",
+    "exam_pearl": "Bei instabilem Neu-VHF (Hypotonie, Ischämie, Lungenödem): sofortige synchronisierte Kardioversion! Bei stabilem VHF + Antikoagulation: SVV/PPV sind nicht valide.",
+    "exam_pearl_tr": "Anstabil yeni AF’de hemen senkronize kardiyoversiyon! AF’de SVV/PPV parametreleri güvenilir değildir."
+  },
+  {
+    "abbr": "KÖF",
+    "category": "hemodynamics",
+    "category_de": "Kardiovaskulär & Hämodynamik",
+    "category_tr": "Kardiyovasküler & Hemodinamik",
+    "de_full": "Klappenöffnungsfläche (z. B. Aortenklappe)",
+    "tr_full": "Kapak Açılma Alanı (AVA / KÖF)",
+    "de_desc": "Echokardiographischer Schweregradparameter bei Klappenstenosen; normale Aortenklappe ca. 3–4 cm², hochgradige Stenose < 1,0 cm².",
+    "tr_desc": "Kapak darlıklarında ekokardiyografik ciddiyet ölçütü; normal aort ~3–4 cm², ağır darlık < 1,0 cm².",
+    "exam_pearl": "Bei KÖF < 1,0 cm²: strikt Sinusrhythmus (60–80/min) halten, SVR sichern (Noradrenalin), Hypovolämie und Spinalanästhesie vermeiden!",
+    "exam_pearl_tr": "KÖF < 1,0 cm²: sinüs ritmini (60–80/dk) ve SVR’yi (Noradrenalin) koru; hipovolemi ve SPA’dan kaçın!"
+  },
+  {
+    "abbr": "KHK",
+    "category": "hemodynamics",
+    "category_de": "Kardiovaskulär & Hämodynamik",
+    "category_tr": "Kardiyovasküler & Hemodinamik",
+    "de_full": "Koronare Herzkrankheit",
+    "tr_full": "Koroner Arter Hastalığı (KAH)",
+    "de_desc": "Arteriosklerose der Herzkranzgefäße; erhöhtes Risiko für perioperativen Myokardschaden (MINS) und Ischämie bei Tachykardie/Hypotonie.",
+    "tr_desc": "Koroner arterlerin aterosklerozu; taşikardi ve hipotansiyonda perioperatif MINS/iskemi riski artırır.",
+    "exam_pearl": "Beta-Blocker, Statin und ASS (Sekundärprophylaxe) perioperativ weitergeben; Transfusionstrigger meist Hb ≥ 8 g/dl.",
+    "exam_pearl_tr": "Beta-bloker, statin ve ASA (sekonder profilaksi) devam edilir; transfüzyon eşiği genelde Hb ≥ 8 g/dl."
+  },
+  {
+    "abbr": "pAVK",
+    "category": "hemodynamics",
+    "category_de": "Kardiovaskulär & Hämodynamik",
+    "category_tr": "Kardiyovasküler & Hemodinamik",
+    "de_full": "Periphere arterielle Verschlusskrankheit",
+    "tr_full": "Periferik Arter Hastalığı (PAH)",
+    "de_desc": "Stenosierung peripherer Arterien; starker Marker für gleichzeitig vorliegende KHK und zerebrovaskuläre Stenosen.",
+    "tr_desc": "Periferik arter darlığı; eşlik eden KAH ve serebrovasküler darlığın güçlü göstergesidir.",
+    "exam_pearl": "In der Prämedikation bei pAVK immer gezielt an stumme KHK, Karotisstenose und Nierenfunktion denken!",
+    "exam_pearl_tr": "Premedikasyonda pAVK gördüğünde sessiz KAH, karotis darlığı ve böbrek fonksiyonunu mutlaka düşün!"
+  },
+  {
+    "abbr": "TVT",
+    "category": "resuscitation",
+    "category_de": "Notfall, Reanimation & Hämostase",
+    "category_tr": "Acil, Resüsitasyon & Hemostaz",
+    "de_full": "Tiefe Venenthrombose",
+    "tr_full": "Derin Ven Trombozu (DVT)",
+    "de_desc": "Akute Thrombose tiefer Bein-/Beckenvenen; Hauptquelle für Lungenarterienembolien (LAE).",
+    "tr_desc": "Derin bacak/pelvis venlerinin trombozu; pulmoner embolinin (PE) en sık kaynağı.",
+    "exam_pearl": "Bei akuter proximaler TVT/LAE hohes Rezidivrisiko — elektive OP möglichst verschieben, Bridging/Antikoagulation abstimmen.",
+    "exam_pearl_tr": "Akut proksimal DVT/PE’de elektif vakayı ertele, antikoagülasyonu mutlaka koordine et."
+  },
+  {
+    "abbr": "SBAR",
+    "category": "resuscitation",
+    "category_de": "Notfall, Reanimation & Hämostase",
+    "category_tr": "Acil, Resüsitasyon & Hemostaz",
+    "de_full": "Situation – Background – Assessment – Recommendation",
+    "tr_full": "Yapılandırılmış Klinik Devir Şablonu (SBAR)",
+    "de_desc": "Standardisiertes Übergabetool (WHO/DGAI) für AWR-, ITS- und telefonische Notfallkommunikation zur Vermeidung von Informationsverlust.",
+    "tr_desc": "AWR, YBÜ ve acil telefon devirlerinde bilgi kaybını önleyen standart iletişim şablonu.",
+    "exam_pearl": "In der mündlichen Prüfung und Frühbesprechung: erst das Problem + aktuelle Vitalwerte, zuletzt konkrete Bitte/Empfehlung.",
+    "exam_pearl_tr": "Sözlü sınav ve sabah toplantısında önce durum + vitaller, en sonda somut öneri/talep."
+  },
+  {
+    "abbr": "TFG",
+    "category": "resuscitation",
+    "category_de": "Notfall, Reanimation & Hämostase",
+    "category_tr": "Acil, Resüsitasyon & Hemostaz",
+    "de_full": "Transfusionsgesetz",
+    "tr_full": "Alman Transfüzyon Yasası (TFG)",
+    "de_desc": "Gesetzliche Grundlage für Gewinnung, Anwendung und Rückverfolgbarkeit von Blutprodukten in Deutschland (RiliBÄK).",
+    "tr_desc": "Almanya’da kan ürünlerinin kullanımı, izlenebilirliği ve güvenliğine dair yasal çerçeve.",
+    "exam_pearl": "§ 14 TFG: Chargendokumentation bei Blutprodukten **30 Jahre** aufbewahren! ABO-Bedside-Test vor jedem EK durch Arzt (nicht delegierbar).",
+    "exam_pearl_tr": "§ 14 TFG: Kan ürünü seri no kaydı **30 yıl** saklanır! Her EK öncesi ABO Bedside testi hekim tarafından yapılır."
+  },
+  {
+    "abbr": "CAVE",
+    "category": "pharma",
+    "category_de": "Pharmakologie & Toxikologie",
+    "category_tr": "Farmakoloji & Toksikoloji",
+    "de_full": "Cave (lat.: „Hüte dich!“ / Warnhinweis)",
+    "tr_full": "Kritik Uyarı / Alerji / Risk Notu (CAVE)",
+    "de_desc": "Standardmarker in deutschen Akten und Protokollen für Allergien, schwierigen Atemweg, MH-Disposition oder Kontraindikationen.",
+    "tr_desc": "Alman hasta dosyalarında alerji, zor havayolu, MH şüphesi veya kontrendikasyonlar için kırmızı uyarı başlığı.",
+    "exam_pearl": "Beispiele: „CAVE Penicillin-Anaphylaxie“, „CAVE SGLT2i — euDKA“, „CAVE CL IIIb — Anästhesie-Ausweis!“.",
+    "exam_pearl_tr": "Örnekler: „CAVE Penisilin anafilaksisi“, „CAVE SGLT2i — euDKA“, „CAVE CL IIIb“."
+  },
+  {
+    "abbr": "BtM",
+    "category": "pharma",
+    "category_de": "Pharmakologie & Toxikologie",
+    "category_tr": "Farmakoloji & Toksikoloji",
+    "de_full": "Betäubungsmittel (BtMG / BtMVV)",
+    "tr_full": "Narkotik İlaçlar / Kırmızı Reçete (BtM)",
+    "de_desc": "Streng regulierte starke Opioide (Fentanyl, Sufentanil, Remifentanil, Morphin, Piritramid etc.) mit sicherer Aufbewahrung und Buchführung.",
+    "tr_desc": "Kilitli kasada tutulan ve sıkı kayıt gerektiren güçlü opioidler (Fentanil, Sufentanil, Morfin, Piritramid vb.).",
+    "exam_pearl": "Restmengen immer sofort patientenbezogen dokumentieren und unter Vier-Augen-Prinzip verwerfen!",
+    "exam_pearl_tr": "Kalan miktarları hemen 2 kişi (4 göz ilkesi) imzasıyla imha et ve BtM defterine işle!"
+  },
+  {
+    "abbr": "AWR",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Aufwachraum",
+    "tr_full": "Derlenme / Ayılma Odası (AWR)",
+    "de_desc": "Postanästhesiologische Überwachungseinheit für Atmung, Kreislauf, Schmerz (NRS), PONV, Temperatur und TOF/Vigilanz.",
+    "tr_desc": "Anestezi sonrası solunum, dolaşım, ağrı, bulantı ve ısı takibinin yapıldığı derlenme ünitesi.",
+    "exam_pearl": "Verlegung auf Normalstation erst bei stabilen Vitalwerten, schmerzarm (NRS ≤ 3), kein PONV, normotherm (Aldrete-Score).",
+    "exam_pearl_tr": "Servise çıkış kriteri: stabil vitaller, NRS ≤ 3, PONV yok, normoterm (Aldrete skoru)."
+  },
+  {
+    "abbr": "ITS",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Intensivtherapiestation (Intensivstation)",
+    "tr_full": "Yoğun Bakım Ünitesi (YBÜ / ITS)",
+    "de_desc": "Hochakute Überwachungs- und Therapiestation für invasiv beatmete, katecholaminpflichtige oder organersatzbedürftige Patienten.",
+    "tr_desc": "İnvaziv ventilasyon, katekolamin veya organ desteği gerektiren kritik hastaların ünitesi.",
+    "exam_pearl": "Tägliches FAST-HUG-Konzept + SBT + CAM-ICU/RASS-Dokumentation + rechtzeitige Einbindung Sozialdienst/Angehörige.",
+    "exam_pearl_tr": "Günlük FAST-HUG + SBT + CAM-ICU/RASS kaydı + erken Sozialdienst ve aile görüşmesi."
+  },
+  {
+    "abbr": "IMC",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Intermediate Care",
+    "tr_full": "Ara Yoğun Bakım (IMC)",
+    "de_desc": "Überwachungsstufe zwischen Normalstation und ITS (z. B. kontinuierliche Monitorüberwachung, NIV, niedrige Vasopressordosen je nach Haus-SOP).",
+    "tr_desc": "Servis ile yoğun bakım arası izlem ünitesi (monitörizasyon, NIV, düşük doz destek — hastane SOP’sine göre).",
+    "exam_pearl": "Wichtig in der Prämedikation: schon präop klar festlegen, ob postop AWR → Normalstation, IMC oder ITS nötig ist.",
+    "exam_pearl_tr": "Premedikasyonda postop hedefin servis mi, IMC mi, ITS mi olacağını önceden planla."
+  },
+  {
+    "abbr": "BDK",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Blasendauerkatheter",
+    "tr_full": "İdrar Sondası (Foley / BDK)",
+    "de_desc": "Transurethraler Dauerkatheter zur genauen Bilanzierung der Diurese (Ziel ≥ 0,5 ml/kg/h) bei großen OPs, Sepsis oder PDK.",
+    "tr_desc": "Büyük ameliyatlar, sepsis veya PDK altında idrar çıkışı takibi (≥ 0,5 ml/kg/saat) için kalıcı sonda.",
+    "exam_pearl": "Bei akutem Harnverhalt/Agitation im AWR immer an volle Blase denken (Sonographie -> BDK/Einmalkatheter statt Sedativa!).",
+    "exam_pearl_tr": "AWR’de ani ajitasyonda sedatif vermeden önce mutlaka dolu mesaneyi kontrol et!"
+  },
+  {
+    "abbr": "V.a.",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Verdacht auf",
+    "tr_full": "Şüphesi / Ön Tanı (V.a.)",
+    "de_desc": "Allgegenwärtiges deutsches Dokumentationskürzel für noch nicht gesicherte Verdachtsdiagnosen (z. B. „V.a. LAE“, „V.a. Delir“).",
+    "tr_desc": "Alman dosyalarında henüz kesinleşmemiş ön tanılar için standart kısaltma (örn. „V.a. LAE“).",
+    "exam_pearl": "Im Gutachten strikt unterscheiden zwischen „V.a.“ (Verdacht) und „gesichert“ (ICD-10 Zusatz G vs. V)!",
+    "exam_pearl_tr": "Raporlarda şüpheli tanı (V) ile kesin tanı (G) ayrımını net yap!"
+  },
+  {
+    "abbr": "Z.n.",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Zustand nach",
+    "tr_full": "Öyküsünde / Geçirilmiş Durum (Z.n.)",
+    "de_desc": "Häufigstes Anamnese-Kürzel im Arztbrief und Narkosebogen (z. B. „Z.n. NSTEMI 2023“, „Z.n. DES-Stent“).",
+    "tr_desc": "Epikriz ve anestezi formunda en sık kullanılan öykü kısaltması (örn. „Z.n. NSTEMI“).",
+    "exam_pearl": "Bei „Z.n. Stent“ IMMER fragen: Wann implantiert? Welches Gefäß? Welche aktuelle DAPT-Therapie?",
+    "exam_pearl_tr": "„Z.n. Stent“ gördüğünde daima sor: ne zaman takıldı, hangi damar, güncel DAPT nedir?"
+  },
+  {
+    "abbr": "AHB",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Anschlussheilbehandlung (Anschlussrehabilitation)",
+    "tr_full": "Hastane Sonrası Rehabilitasyon (AHB)",
+    "de_desc": "Stationäre oder ganztägig ambulante Reha im direkten Anschluss an einen Krankenhausaufenthalt (i.d.R. Beginn innerhalb von 14 Tagen).",
+    "tr_desc": "Hastane yatışı sonrası doğrudan başlayan (genelde 14 gün içinde) rehabilitasyon programı.",
+    "exam_pearl": "ÄKNO-Sozialmedizin: Kostenträger bei Erwerbsfähigen meist DRV (SGB VI, „Reha vor Rente“), bei Rentnern meist GKV (SGB V).",
+    "exam_pearl_tr": "ÄKNO Sosyal Tıp: çalışabilir yaşta DRV (SGB VI), emeklide GKV (SGB V) öder."
+  },
+  {
+    "abbr": "GdB",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Grad der Behinderung (SGB IX)",
+    "tr_full": "Engellilik Derecesi (GdB · SGB IX)",
+    "de_desc": "Funktionsbezogene Skala von 20 bis 100 in 10er-Schritten für länger als 6 Monate bestehende Teilhabestörungen.",
+    "tr_desc": "6 aydan uzun süren işlevsel kısıtlamalar için 20–100 arası (10’arlık) engellilik ölçeği.",
+    "exam_pearl": "Ab GdB 50 = Schwerbehinderung (Schwerbehindertenausweis, Kündigungsschutz, Zusatzurlaub). Bei GdB 30–40 Gleichstellung möglich.",
+    "exam_pearl_tr": "GdB ≥ 50 = ağır engellilik; 30–40 = eşitleme (Gleichstellung) mümkün."
+  },
+  {
+    "abbr": "AU",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Arbeitsunfähigkeit",
+    "tr_full": "Geçici İş Göremezlik / Rapor (AU)",
+    "de_desc": "Vorübergehende Unfähigkeit, die bisherige berufliche Tätigkeit auszuüben (Entgeltfortzahlung 6 Wochen, danach Krankengeld bis 78 Wochen).",
+    "tr_desc": "Mevcut işi geçici olarak yapamama (6 hafta işveren maaşı, sonra 78 haftaya kadar Krankengeld).",
+    "exam_pearl": "Abgrenzung ÄKNO: AU = vorübergehend für aktuelle Tätigkeit · EMR = dauerhaft für allgemeinen Arbeitsmarkt (< 3 h voll, 3–6 h teilweise).",
+    "exam_pearl_tr": "ÄKNO ayrımı: AU geçici ve mevcut iş için; EMR kalıcı ve genel iş piyasası için (<3 tam, 3–6 kısmi saat)."
+  },
+  {
+    "abbr": "MD",
+    "category": "peds_obs",
+    "category_de": "Pädiatrie, Geburtshilfe & Intensiv",
+    "category_tr": "Pediyatri, Doğum & Yoğun Bakım",
+    "de_full": "Medizinischer Dienst (ehem. MDK)",
+    "tr_full": "Tıbbi Denetim Servisi (MD / eski MDK)",
+    "de_desc": "Unabhängiger Beratungs- und Begutachtungsdienst der GKV/SPV; prüft Pflegegrade (NBA), AU, Verweildauer und DRG-/Beatmungskodierung.",
+    "tr_desc": "GKV ve bakım sigortasının bağımsız denetim kurumu; Pflegegrad (NBA), AU ve DRG/ventilasyon kodlamasını inceler.",
+    "exam_pearl": "Saubere Dokumentation von Beatmungszeiten, SBT, CAM-ICU und RASS verhindert MD-Erlöskürzungen.",
+    "exam_pearl_tr": "Temiz ventilasyon saati, SBT, CAM-ICU ve RASS kaydı MD kesintilerini önler."
   }
 ];
 

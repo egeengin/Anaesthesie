@@ -2369,7 +2369,14 @@
     setText('#study-aa-dropdown .aa-popover-label', 'Schriftgröße', 'Yazı Boyutu');
 
     // Tools dropdown items
+    setText('#btn-klinik-hub .pill-btn-text', 'Klinik', 'Klinik');
     setText('#nav-tools-dropdown .dropdown-header', 'Klinische Werkzeuge & Prüfung', 'Klinik Araçlar & Sınav');
+    setText('#klinik-hub-trigger .item-title', 'Klinik-Hub (KI-Assistent)', 'Klinik-Hub (AI Asistan)');
+    setText('#klinik-hub-trigger .item-sub', 'Prämed, Doku, TR→DE, SBAR', 'Prämed, Doku, TR→DE, SBAR');
+    setText('#premed-trigger .item-title', 'Prämed & Pausenzeiten', 'Prämed & İlaç Kesimi');
+    setText('#premed-trigger .item-sub', 'DGAI S1 · DOAK · GLP-1 · SGLT2', 'DGAI S1 · DOAK · GLP-1 · SGLT2');
+    setText('#sozialmedizin-trigger .item-title', 'ÄKNO Sozialmedizin & Gutachten', 'ÄKNO Sosyal Tıp & Gutachten');
+    setText('#sozialmedizin-trigger .item-sub', 'SGB · GdB · Pflege · 2 Gutachten', 'SGB · GdB · Pflege · 2 Gutachten');
     setText('#pocket-trigger .item-title', 'Notfallkarten & SOP', 'Acil Kartlar & SOP');
     setText('#calc-trigger .item-title', 'Klinischer Rechner', 'Klinik Hesaplayıcı');
     setText('#calc-trigger .item-sub', 'Pädiatrie, ARDS, LA, Na', 'Pediatri, ARDS, LA, Na');
@@ -2381,8 +2388,9 @@
     setText('#aekno-guide-trigger .item-sub', 'Prüfer & K.O.-Kriterien', 'Jüri & K.O. Kriterleri');
     setText('#grid-trigger .item-title', 'Fragenmatrix (669)', 'Soru Matrisi (669)');
     setText('#grid-trigger .item-sub', 'Alle Fälle im Überblick', 'Tüm Vaka Navigasyonu');
+    const abbrCount = (window.ANESTHESIA_ABBREVIATIONS || []).length || 95;
     setText('#abbrev-trigger .item-title', 'Med. Abkürzungen', 'Tıbbi Kısaltmalar (DE/TR)');
-    setText('#abbrev-trigger .item-sub', '73 Abkürzungen', '73 Tıbbi Kısaltma');
+    setText('#abbrev-trigger .item-sub', `${abbrCount} Abkürzungen`, `${abbrCount} Tıbbi Kısaltma`);
     setText('#user-guide-trigger .item-title', 'Benutzerhandbuch', 'Kullanım Kılavuzu');
     setText('#user-guide-trigger .item-sub', 'Prüfungsleitfaden & Tipps', 'Sınav Rehberi & İpuçları');
 

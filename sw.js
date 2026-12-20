@@ -3,7 +3,7 @@
  * Strategy: Network-First with Cache Fallback for instant updates and reliable offline operation
  */
 
-const CACHE_NAME = 'facharzt-cache-v12.36'; // upgraded from facharzt-cache-v12.32 - Melis love/poetry keepsake surprises
+const CACHE_NAME = 'facharzt-cache-v12.37'; // upgraded from facharzt-cache-v12.36 - Klinik-Hub (AI, Premed, ÄKNO Sozialmedizin/Gutachten, Redemittel, TR-DE)
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,8 @@ const CORE_ASSETS = [
   './js/voice.js',
   './js/gemini_evaluator.js',
   './js/abbreviations_data.js',
+  './js/klinik_hub_data.js',
+  './js/klinik_hub.js',
   './js/exam_simulation.js',
   './js/calculators.js',
   './js/storage_sync.js',

@@ -1604,7 +1604,69 @@ assert(manifestCode.includes('LOCAL_AUDIO_MANIFEST'), 'js/audio_manifest.js must
 
 console.log('[PASS] Suite 47 passed! Verified Smart Audio Player (Vorlesen/Pause/Weiter/Baştan/Stopp), Quick Speed Pills (1.0x-1.5x) and Local Pre-rendered Audio Manifest.');
 
-console.log('\n🎉 ALL 47 TEST SUITES PASSED PERFECTLY WITH COMPREHENSIVE COVERAGE!\n');
+// 48. Klinik-Hub (AI Assistant, Premed Checker, ÄKNO Sozialmedizin/Gutachten, Redemittel, TR-DE Drugs & Abbreviations)
+console.log('Testing Suite 48: Klinik-Hub (AI Assistant, Premed, ÄKNO/Gutachten, Redemittel, TR->DE, Dialog A11y)...');
+const khData = require('./js/klinik_hub_data.js');
+const khCtrl = require('./js/klinik_hub.js');
+const khAbbrs = require('./js/abbreviations_data.js');
+const khIndexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const khStudyHtml = fs.readFileSync(path.join(__dirname, 'study.html'), 'utf8');
+const khSwJs = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+const khStudyCss = fs.readFileSync(path.join(__dirname, 'study.css'), 'utf8');
+const khAppJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+const khStudyJs = fs.readFileSync(path.join(__dirname, 'study.js'), 'utf8');
+
+// Data completeness
+assert(Array.isArray(khData.PREMED_MEDICATIONS) && khData.PREMED_MEDICATIONS.length >= 34, 'PREMED_MEDICATIONS must have >= 34 entries');
+khData.PREMED_MEDICATIONS.forEach(m => {
+  assert(m.id && m.nameDE && m.opPauseDE && m.neuraxialBeforeDE && m.neuraxialAfterDE && m.guideline, `Incomplete premed entry: ${m.id}`);
+});
+assert(Array.isArray(khData.KLINIK_REDEMITTEL) && khData.KLINIK_REDEMITTEL.length >= 30, 'KLINIK_REDEMITTEL must have >= 30 entries');
+khData.KLINIK_REDEMITTEL.forEach(r => {
+  assert(r.id && r.category && r.titleDE && r.german && r.turkish, `Incomplete Redemittel entry: ${r.id}`);
+});
+assert(Array.isArray(khData.TR_DE_DRUGS_AND_PERFUSORS) && khData.TR_DE_DRUGS_AND_PERFUSORS.length >= 30, 'TR_DE_DRUGS_AND_PERFUSORS must have >= 30 entries');
+khData.TR_DE_DRUGS_AND_PERFUSORS.forEach(item => {
+  assert(item.id && (item.kind === 'drug' || item.kind === 'perfusor') && item.nameDE && item.standardDoseDE, `Incomplete TR->DE entry: ${item.id}`);
+});
+const sm = khData.AEKNO_SOZIALMEDIZIN_DATA;
+assert(sm && sm.sozialversicherung.length >= 6 && sm.leistungsfaehigkeit.length >= 5 && sm.medizinrecht.length >= 6, 'Sozialmedizin sections must be populated');
+assert(sm.gutachten && sm.gutachten.structure.length === 7 && sm.gutachten.templates.length >= 4 && sm.gutachten.phrases.length >= 8 && sm.gutachten.defenseQuestions.length >= 6, 'Gutachten blueprint must be complete');
+assert(khData.MELIS_GEM_CONFIG && khData.MELIS_GEM_CONFIG.instructions.includes('DSGVO') && khData.MELIS_GEM_CONFIG.gemUrl.startsWith('https://gemini.google.com/gem/'), 'MELIS_GEM_CONFIG must include live Gem URL and DSGVO guardrail');
+
+// Zero duplicate abbreviations >= 90 entries
+assert(Array.isArray(khAbbrs) && khAbbrs.length >= 90, `abbreviations_data.js must have >= 90 entries (got ${khAbbrs.length})`);
+const abbrSet = new Set();
+khAbbrs.forEach(ab => {
+  assert(!abbrSet.has(ab.abbr), `Duplicate abbreviation found: ${ab.abbr}`);
+  abbrSet.add(ab.abbr);
+});
+
+// Pure controller helpers
+assert.strictEqual(khCtrl.escapeHtml('<script>x&"</script>'), '&lt;script&gt;x&amp;&quot;&lt;/script&gt;', 'escapeHtml must neutralize HTML');
+assert(khCtrl.filterPremedMedications(khData.PREMED_MEDICATIONS, 'eliquis', 'all').some(m => m.id === 'apixaban'), 'Premed filter must match brand names');
+assert(khCtrl.filterPremedMedications(khData.PREMED_MEDICATIONS, '', 'doak').length === 4, 'Premed DOAK filter must return 4 entries');
+assert(khCtrl.filterRedemittel(khData.KLINIK_REDEMITTEL, 'SBAR', 'handover').length >= 1, 'Redemittel filter must find SBAR handover');
+assert(khCtrl.filterTrDeItems(khData.TR_DE_DRUGS_AND_PERFUSORS, khAbbrs, 'ITN', 'all').some(x => x.entryType === 'abbr'), 'TR-DE combined search must include abbreviations');
+
+// HTML, native <dialog> A11y, triggers & SW precache
+assert(khIndexHtml.includes('<dialog id="klinik-hub-modal"'), 'index.html must include native <dialog id="klinik-hub-modal">');
+const khDialogOpenTag = khIndexHtml.match(/<dialog id="klinik-hub-modal"[^>]*>/)?.[0] || '';
+assert(!/role="dialog"|aria-modal/i.test(khDialogOpenTag), 'Native <dialog> must NOT carry redundant role="dialog" or aria-modal');
+['btn-klinik-hub', 'klinik-hub-trigger', 'premed-trigger', 'sozialmedizin-trigger'].forEach(id => {
+  assert(khIndexHtml.includes(`id="${id}"`), `index.html must include #${id}`);
+});
+assert(khStudyHtml.includes('id="btn-study-klinik-hub"'), 'study.html must include #btn-study-klinik-hub');
+assert(khIndexHtml.includes('js/klinik_hub_data.js') && khIndexHtml.includes('js/klinik_hub.js'), 'index.html must load Klinik-Hub scripts');
+assert(khStudyHtml.includes('js/klinik_hub_data.js') && khStudyHtml.includes('js/klinik_hub.js') && khStudyHtml.includes('js/gemini_evaluator.js'), 'study.html must load Klinik-Hub and Gemini scripts');
+assert(khSwJs.includes('./js/klinik_hub_data.js') && khSwJs.includes('./js/klinik_hub.js'), 'sw.js must precache Klinik-Hub assets');
+assert(khStudyCss.includes('dialog.kh-dialog[open]') && khStudyCss.includes('overscroll-behavior: contain'), 'study.css must scope dialog open state and contain overscroll');
+assert(khAppJs.includes("dialog[open]"), 'app.js must skip exam shortcuts while a native dialog is open');
+assert(khStudyJs.includes('klinik-hub-trigger'), 'study.js syncUILanguage must localize Klinik-Hub items');
+
+console.log(`[PASS] Suite 48 passed! Verified Klinik-Hub (${khData.PREMED_MEDICATIONS.length} premed, ${khData.KLINIK_REDEMITTEL.length} phrases, ${khData.TR_DE_DRUGS_AND_PERFUSORS.length} TR->DE/perfusors, ${khAbbrs.length} unique abbreviations, native <dialog> & live Gem link).`);
+
+console.log('\n🎉 ALL 48 TEST SUITES PASSED PERFECTLY WITH COMPREHENSIVE COVERAGE!\n');
 
 
 

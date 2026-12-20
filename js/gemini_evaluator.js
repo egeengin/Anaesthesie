@@ -141,6 +141,90 @@ Antworte AUSSCHLIESSLICH als valides JSON-Objekt ohne Markdown-Codeblöcke (\`\`
       return await this._callGeminiWithFallback(apiKey, prompt);
     }
 
+    /**
+     * Hospital-daily clinical assistant (Klinik-Hub) tailored to Dr. Melis
+     * (St. Antonius-Hospital Eschweiler / ÄKNO NRW, DGAI/AWMF/ESAIC/BGB/SGB)
+     */
+    async askClinicalAssistant({ question, mode = 'general', history = [] } = {}) {
+      const apiKey = this.getApiKey();
+      if (!apiKey) {
+        throw new Error('MISSING_API_KEY');
+      }
+      const cleanQuestion = String(question || '').trim();
+      if (!cleanQuestion) {
+        throw new Error('EMPTY_QUESTION');
+      }
+
+      const modeInstructions = {
+        general: 'Allgemeine klinische Alltagsfrage aus OP, AWR, ITS oder Prämedikation. Gib eine sofort umsetzbare 10-Sekunden-Entscheidung, einen natürlichen deutschen Satz und eine kurze First-Principles-/Leitlinien-Begründung.',
+        premed: 'Schwerpunkt Prämedikationsambulanz & Dauermedikation: Nenne exakte präoperative Pausenzeiten sowie DGAI-S1-Intervalle vor und nach rückenmarksnahen Verfahren (SPA/EDA/PDK) inkl. Katheterziehung, Nierenfunktionsanpassung (CrCl) und Notfall-/Antidot-Option.',
+        docs: 'Schwerpunkt Dokumentation & Arztbrief/Narkoseprotokoll/Konsilantwort: Formuliere juristisch saubere, knappe deutsche Klinikdokumentation (§ 630f BGB) mit konkreter Begründung, ggf. Aufklärungs-/Ablehnungsformulierung und Verweis auf lokale SOP-Prüfung.',
+        comm: 'Schwerpunkt Klinik-Kommunikation: Formuliere direkt sprechbare, kollegiale, zugleich klare deutsche Sätze (z. B. SBAR-Übergabe AWR/ITS, höfliche aber bestimmte Eskalation gegenüber Chirurgie/Oberarzt, oder laienverständliche Patienten-/Angehörigenaufklärung nach SPIKES).',
+        drug: 'Schwerpunkt TR→DE Arzneimittel, Äquivalenz & 50-ml-Perfusor-Standards: Vergleiche türkische und deutsche Wirkstoff-/Handelsnamen (z. B. Akrinor, Piritramid, Metamizol, Urapidil, Esketamin, Sufentanil), nenne übliche deutsche Verdünnungen/Bolusdosen und warne bei Verwechslungsgefahr (z. B. KCl nur ZVK, CaCl₂ vs. Ca-Glukonat).',
+        social: 'Schwerpunkt ÄKNO-Defizitausgleich (NRW Sozialmedizin, Medizinrecht & 2 Gutachten): Ordne die Frage exakt in Sozialgesetzbuch (SGB V/VI/VII/IX/XI), BGB (§§ 630a–h, 1827, 1831), BtMG/BtMVV, TFG, GdB/Pflegegrade/AU/EMR oder Gutachten-Aufbau (Beweisfragen, Kausalität, Konjunktiv/Indikativ) ein.'
+      };
+
+      const activeMode = Object.prototype.hasOwnProperty.call(modeInstructions, mode) ? mode : 'general';
+      const recentHistory = Array.isArray(history) ? history.slice(-3) : [];
+      const historyBlock = recentHistory.length
+        ? `\nBISHERIGER KONTEXT (letzte ${recentHistory.length} Fragen, kurz):\n` + recentHistory.map((item, idx) => {
+            const qText = String(item && item.question || '').slice(0, 260);
+            const dText = String(item && (item.quickDecisionDE || item.summary) || '').slice(0, 220);
+            return `${idx + 1}. Frage: "${qText}" -> Antwort-Kern: "${dText}"`;
+          }).join('\n') + '\n'
+        : '';
+
+      const prompt = `
+Du bist der persönliche klinische KI-Assistent für Dr. Melis (erfahrene, in der Türkei ausgebildete Fachärztin für Anästhesiologie und Reanimation, aktuell tätig am St. Antonius-Hospital Eschweiler, Vorbereitung auf die ÄKNO-Prüfung in Düsseldorf, NRW).
+
+AKTIVER MODUS: ${activeMode}
+${modeInstructions[activeMode]}
+${historyBlock}
+AKTUELLE FRAGE (Deutsch oder Türkisch):
+"${cleanQuestion}"
+
+STRIKTE SICHERHEITS- & QUALITÄTSREGELN:
+1. Halte dich strikt an aktuelle DGAI-, AWMF-, ESAIC-, ERC-Leitlinien sowie deutsches Medizin-/Sozialrecht (BGB, SGB, StGB, BtMVV, TFG). Erfinde NIEMALS Dosierungen oder Paragrafen! Wenn etwas hausintern variiert (z. B. Perfusor-Konzentration), weise kurz darauf hin ("Haus-SOP prüfen").
+2. DSGVO & § 203 StGB (Schweigepflicht): Falls die Frage personenbezogene Patientendaten (Name, Geburtsdatum, Fallnummer) zu enthalten scheint, setze in "koWarningDE" und "koWarningTR" einen deutlichen Hinweis zur Anonymisierung.
+3. Antworte kompakt, direkt nutzbar im Krankenhausalltag (10-Sekunden-Format, kein Fülltext):
+   - "quickDecisionDE": Klare sofortige Handlung/Dosis/Zeitfenster auf Deutsch (2–4 knappe Sätze oder Bullet-Zeilen mit \\n).
+   - "quickDecisionTR": Prägnante türkische Entsprechung (10 saniyelik net karar).
+   - "germanPhrase": Direkt sprech- oder kopierbarer natürlicher deutscher Kliniksatz (Patientensprache, Oberarzt/Chirurg, SBAR oder Narkoseprotokoll).
+   - "germanPhraseContext": Wo dieser Satz passt (z. B. "Prämedikation (Laiensprache)", "SBAR-Übergabe ITS", "Narkoseprotokoll / Arztbrief").
+   - "guidelineRationaleDE": Kurze First-Principles-Begründung (Physiologie/Pharmakologie/Recht: WARUM?).
+   - "guidelineRationaleTR": Kurze türkische Begründung (Neden?).
+   - "koWarningDE": Kritische Falle / K.O.-Warnung / DSGVO-Hinweis (oder "" wenn keine).
+   - "koWarningTR": Türkische Warnung (oder "" wenn keine).
+   - "references": Array mit 1–4 kurzen Quellenangaben (z. B. ["DGAI S1-Leitlinie 2024", "§ 630e BGB"]).
+
+Antworte AUSSCHLIESSLICH als valides JSON-Objekt ohne Markdown-Codeblöcke (\`\`\`json):
+{
+  "quickDecisionDE": "...",
+  "quickDecisionTR": "...",
+  "germanPhrase": "...",
+  "germanPhraseContext": "...",
+  "guidelineRationaleDE": "...",
+  "guidelineRationaleTR": "...",
+  "koWarningDE": "",
+  "koWarningTR": "",
+  "references": ["..."]
+}
+`;
+
+      const raw = await this._callGeminiWithFallback(apiKey, prompt);
+      return {
+        quickDecisionDE: String(raw && raw.quickDecisionDE || '').trim(),
+        quickDecisionTR: String(raw && raw.quickDecisionTR || '').trim(),
+        germanPhrase: String(raw && raw.germanPhrase || '').trim(),
+        germanPhraseContext: String(raw && raw.germanPhraseContext || '').trim(),
+        guidelineRationaleDE: String(raw && raw.guidelineRationaleDE || '').trim(),
+        guidelineRationaleTR: String(raw && raw.guidelineRationaleTR || '').trim(),
+        koWarningDE: String(raw && raw.koWarningDE || '').trim(),
+        koWarningTR: String(raw && raw.koWarningTR || '').trim(),
+        references: Array.isArray(raw && raw.references) ? raw.references.map(r => String(r || '').trim()).filter(Boolean) : []
+      };
+    }
+
     async _callGeminiWithFallback(apiKey, prompt) {
       try {
         return await this._callGeminiModel(this.model, apiKey, prompt);
