@@ -475,14 +475,14 @@
       <div id="kh-ai-history"></div>
 
       <details class="kh-gem-box">
-        <summary>💎 Gemini Gem — Telefon &amp; Bilgisayar İçin Özel Asistan</summary>
+        <summary>💎 Gemini Becerisi (Gem) — Telefon &amp; Bilgisayar İçin Özel Asistan</summary>
         <div class="kh-gem-body">
-          <p class="kh-muted-text">Her seferinde bağlam yazmamak için hazır sistem talimatını Gemini’de özel bir <strong>Gem</strong> olarak kullanabilirsiniz (Knowledge dosyası olarak <code>${escapeHtml(gem.knowledgeFile || 'FACHARZT_KOMPLETT_NOTEBOOKLM.md')}</code> önerilir).</p>
+          <p class="kh-muted-text">Her seferinde bağlam yazmamak için hazır sistem talimatını Gemini’de özel bir <strong>Beceri (Skill)</strong> olarak kullanabilirsiniz (Knowledge dosyası olarak <code>${escapeHtml(gem.knowledgeFile || 'FACHARZT_KOMPLETT_NOTEBOOKLM.md')}</code> önerilir).</p>
           <div class="kh-inline-actions" style="margin-bottom: 8px; flex-wrap: wrap;">
-            <a class="kh-primary-btn kh-link-btn-solid" href="${escapeHtml(hasGemUrl ? gem.gemUrl : 'https://gemini.google.com/gems/view')}" target="_blank" rel="noopener noreferrer">
-              ${hasGemUrl ? '💎 Gemini Gem’i Aç' : '🌐 Gemini Gems Sayfasını Aç'}
+            <a class="kh-primary-btn kh-link-btn-solid" href="${escapeHtml(hasGemUrl ? gem.gemUrl : 'https://gemini.google.com/customize/skills')}" target="_blank" rel="noopener noreferrer">
+              ${hasGemUrl ? '💎 Gemini Becerisini Aç' : '🌐 Gemini Beceriler Sayfasını Aç'}
             </a>
-            ${getCopyBtnHtml('kh-gem-prompt-text', 'Gemini Gem talimatını kopyala', 'Gem Talimatını Kopyala')}
+            ${getCopyBtnHtml('kh-gem-prompt-text', 'Gemini Beceri talimatını kopyala', 'Beceri Talimatını Kopyala')}
           </div>
           <pre class="kh-gem-pre"><code id="kh-gem-prompt-text">${escapeHtml(gem.instructions || '')}</code></pre>
         </div>

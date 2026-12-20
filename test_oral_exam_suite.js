@@ -1632,7 +1632,7 @@ khData.TR_DE_DRUGS_AND_PERFUSORS.forEach(item => {
 const sm = khData.AEKNO_SOZIALMEDIZIN_DATA;
 assert(sm && sm.sozialversicherung.length >= 6 && sm.leistungsfaehigkeit.length >= 5 && sm.medizinrecht.length >= 6, 'Sozialmedizin sections must be populated');
 assert(sm.gutachten && sm.gutachten.structure.length === 7 && sm.gutachten.templates.length >= 4 && sm.gutachten.phrases.length >= 8 && sm.gutachten.defenseQuestions.length >= 6, 'Gutachten blueprint must be complete');
-assert(khData.MELIS_GEM_CONFIG && khData.MELIS_GEM_CONFIG.instructions.includes('DSGVO') && khData.MELIS_GEM_CONFIG.gemUrl.startsWith('https://gemini.google.com/gem/'), 'MELIS_GEM_CONFIG must include live Gem URL and DSGVO guardrail');
+assert(khData.MELIS_GEM_CONFIG && khData.MELIS_GEM_CONFIG.instructions.includes('DSGVO') && khData.MELIS_GEM_CONFIG.gemUrl.startsWith('https://gemini.google.com/customize/skills/d/'), 'MELIS_GEM_CONFIG must include live Gemini Skill URL and DSGVO guardrail');
 
 // Zero duplicate abbreviations >= 90 entries
 assert(Array.isArray(khAbbrs) && khAbbrs.length >= 90, `abbreviations_data.js must have >= 90 entries (got ${khAbbrs.length})`);

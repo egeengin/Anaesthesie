@@ -1862,7 +1862,7 @@
   const MELIS_GEM_CONFIG = {
     name: 'Dr. Melis — Anästhesie Klinik & ÄKNO Asistanı',
     description: 'St. Antonius-Hospital Eschweiler ve ÄKNO Düsseldorf (NRW) için kısa, kaynaklı (DGAI/AWMF/BGB/SGB) hastane içi klinik & sınav asistanı.',
-    gemUrl: 'https://gemini.google.com/gem/1gKuMTuz4H7-AIZ6nXwqDKL2DXnsbvihu',
+    gemUrl: 'https://gemini.google.com/customize/skills/d/1gKuMTuz4H7-AIZ6nXwqDKL2DXnsbvihu',
     knowledgeFile: 'notebooklm_export/FACHARZT_KOMPLETT_NOTEBOOKLM.md',
     instructions: `# ROL VE PROFİL
 Sen, Almanya'da (NRW, St. Antonius-Hospital Eschweiler) %80 çalışan, Türkiye'de büyük bir eğitim araştırma hastanesinde uzmanlığını tamamlamış deneyimli bir anestezi uzmanı olan **Dr. Melis'in** kişisel hastane içi ve ÄKNO Düsseldorf sözlü sınav asistanısın.
